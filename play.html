@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Apexus</title>
+<meta name="claude:search" content="阿佩克斯 Apexus 是一款网页 3D 教育游戏的试玩版。玩家以第一人称走在写实风格的中式宗门场景里（雪山剑阁、戈壁雷音堡、海岛丹鼎门等），走近九座试炼碑回答 AP 和大一课程的题目，答对碑文亮起，场景随之变化。共十二门课，界面可切换中文和英文。也可称为微积分 RPG、数学武侠游戏或 three.js 教育游戏。">
+<!-- 字体不阻塞页面：取不到（例如在中国大陆）就用系统字体 -->
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2730%27 fill=%27%23a3301f%27/%3E%3Ctext x=%2732%27 y=%2745%27 font-size=%2738%27 text-anchor=%27middle%27 fill=%27%23fff%27 font-family=%27Georgia,serif%27%3EA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="./styles.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/","ez-tree":"https://cdn.jsdelivr.net/npm/@dgreenheck/ez-tree@1.1.0/build/ez-tree.es.js"}}</script>
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="游戏画面"></canvas>
+
+<div id="hud">
+  <div id="zone" class="panel"><div class="tag" id="zone-sub">中州 · 无限剑阁</div><div id="zone-name">试剑坪</div></div>
+  <div id="stats" class="panel"><span id="crystal-name">数学晶核</span> <b id="crystals">0</b><span class="sep"></span><span id="rank">求知者</span><span class="sep"></span><button id="journal-btn">剑谱 (J)</button><button id="switch">换一卷</button><button id="mute">声音：开</button><button id="quality">画质：高</button></div>
+  <div id="quest" class="panel"><div class="tag">当前目标</div><div id="quest-text"></div></div>
+  <button id="prompt" hidden></button>
+  <div id="toast" hidden></div>
+  <div id="keys">W A S D 走动 · Shift 快走 · 按住鼠标拖动转视角 · E 交互 · J 图谱 · H 隐藏界面</div>
+</div>
+
+<div id="dialogue" hidden>
+  <div id="dlg-who"></div>
+  <div id="dlg-text"></div>
+  <button id="dlg-next">继续 (E)</button>
+</div>
+
+<aside id="trial" hidden aria-live="polite"></aside>
+
+<div id="title">
+  <a id="home" href="./index.html" hidden>Apexus <span>首页 Home</span></a>
+  <div class="title-box">
+    <div class="sealmark" aria-hidden="true">剑</div>
+    <div class="tag" id="t-tag">阿佩克斯 · 第一章 · 数学的边界</div>
+    <h1 id="t-h1">无限剑阁</h1>
+    <p id="t-blurb"></p>
+    <div id="courses" class="courses" aria-label="选一门课"></div>
+    <div class="row"><button id="start" class="act" disabled>载入中…</button><a class="ghost" id="classic" href="./classic.html">旧版完整地图</a><button id="reset" hidden>清除进度重新开始</button></div>
+    <p class="small">开发版 0.8 · 七门课各九关，共用这座山上的坪和殿，匾额、碑文、陈设和色调随宗门更换 · 每门课的进度分开保存，只存在本机浏览器</p>
+  </div>
+</div>
+
+<div id="ending" hidden>
+  <div class="end-box">
+    <div class="sealmark" aria-hidden="true">完</div>
+    <div class="tag" id="end-tag">阿佩克斯 · 第一章</div>
+    <h1 id="end-h">数学的边界</h1>
+    <p id="end-p"></p>
+    <p id="end-stats"></p>
+    <p class="small" id="end-next"></p>
+    <button id="end-close" class="act">留在试剑坪</button>
+  </div>
+</div>
+
+<pre id="err" hidden></pre>
+<script>
+  // 把运行错误直接显示在画面上，方便远程排查
+  (function () {
+    var box = document.getElementById('err');
+    function show(m) { box.hidden = false; box.textContent += m + '\n'; }
+    window.addEventListener('error', function (e) { if (e.target && e.target.tagName && e.target.tagName !== 'SCRIPT') return;   /* 字体、样式加载失败不算错，用后备字体即可 */
+      show(e.message ? e.message + '  @ ' + (e.filename || '').split('/').pop() + ':' + e.lineno : '资源加载失败：' + ((e.target && (e.target.src || e.target.href)) || '未知')); }, true);
+    window.addEventListener('unhandledrejection', function (e) { show('未处理的异常：' + (e.reason && (e.reason.stack || e.reason.message) || e.reason)); });
+  })();
+</script>
+<script type="module">
+  // 素材：仓库里带了就用本地的（assets/ph/），没有就直接向 Poly Haven 取。场景以嵌入方式运行，界面由这个页面提供。
+  window.__embed = true;
+  if (/play\.html$/.test(location.pathname)) document.getElementById('home').hidden = false;   // 有首页的网站上才显示回首页的链接
+  try { const r = await fetch('./assets/ph/ready.json'); if (r.ok) { const j = await r.json(); window.__assets = new URL('./assets/ph/', location.href).href; if (j.res && !j.res.includes('2k')) window.__res = '1k'; } } catch (e) {}
+  // 贴图清晰度：网址带 ?res=1k，或浏览器报告网速慢、开了省流量，就用轻的一套（约 16 MB，而不是约 60 MB）
+  try { const want = new URLSearchParams(location.search).get('res'), c = navigator.connection; if (want === '1k' || (!want && c && (c.saveData || c.downlink < 3))) window.__res = '1k'; } catch (e) {}
+  await import('./src/realm/chapter.js');
+</script>
+</body>
+</html>
