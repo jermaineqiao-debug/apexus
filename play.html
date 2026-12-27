@@ -32,14 +32,14 @@
 <aside id="trial" hidden aria-live="polite"></aside>
 
 <div id="title">
-  <a id="home" href="./index.html" hidden>Apexus <span>首页 Home</span></a>
   <div class="title-box">
+    <a id="home" href="./index.html" hidden>Apexus <span>首页 Home</span></a>
     <div class="sealmark" aria-hidden="true">剑</div>
     <div class="tag" id="t-tag">阿佩克斯 · 第一章 · 数学的边界</div>
     <h1 id="t-h1">无限剑阁</h1>
     <p id="t-blurb"></p>
     <div id="courses" class="courses" aria-label="选一门课"></div>
-    <div class="row"><button id="start" class="act" disabled>载入中…</button><a class="ghost" id="classic" href="./classic.html">旧版完整地图</a><button id="reset" hidden>清除进度重新开始</button></div>
+    <div class="row"><button id="start" class="act" disabled>载入中…</button><a class="ghost" id="classic" href="./classic.html" hidden>旧版完整地图</a><button id="reset" hidden>清除进度重新开始</button></div>
     <p class="small">开发版 0.8 · 七门课各九关，共用这座山上的坪和殿，匾额、碑文、陈设和色调随宗门更换 · 每门课的进度分开保存，只存在本机浏览器</p>
   </div>
 </div>
@@ -70,11 +70,30 @@
 <script type="module">
   // 素材：仓库里带了就用本地的（assets/ph/），没有就直接向 Poly Haven 取。场景以嵌入方式运行，界面由这个页面提供。
   window.__embed = true;
+  // 首页把本页嵌进去当主视觉的背景时带 ?attract：只留画面，不显示任何界面，用轻的一套贴图
+  const ATTRACT = new URLSearchParams(location.search).has('attract');
+  if (ATTRACT) { document.documentElement.classList.add('attract'); window.__res = '1k'; }
   if (/play\.html$/.test(location.pathname)) document.getElementById('home').hidden = false;   // 有首页的网站上才显示回首页的链接
   try { const r = await fetch('./assets/ph/ready.json'); if (r.ok) { const j = await r.json(); window.__assets = new URL('./assets/ph/', location.href).href; if (j.res && !j.res.includes('2k')) window.__res = '1k'; } } catch (e) {}
   // 贴图清晰度：网址带 ?res=1k，或浏览器报告网速慢、开了省流量，就用轻的一套（约 16 MB，而不是约 60 MB）
   try { const want = new URLSearchParams(location.search).get('res'), c = navigator.connection; if (want === '1k' || (!want && c && (c.saveData || c.downlink < 3))) window.__res = '1k'; } catch (e) {}
   await import('./src/realm/chapter.js');
+  if (ATTRACT) {   // 摆成“第九关之前”的样子（八碑已亮、使者等在殿前、天色压暗），镜头在殿前缓慢横移；起点和首页那张静态画面是同一个机位
+    const { api, ready } = await import('./src/realm/scene.js'); await ready;
+    api.noTourKey = true; api.locked = true; api.setQuality(1); api.hud(false);
+    const on = Array.from({ length: 9 }, (_, i) => i < 8);
+    api.steles.forEach((st, i) => st.light(on[i], true)); api.setHallGlow(8 / 9); api.setEntropy(1 / 9, true); api.setMech(on, true); api.setBoss('confront', true);
+    const A = [-7, 2.0, 8], B = [8, 2.5, 7], LA = [-2, 5.5, -24], LB = [1.5, 5.9, -24], mix = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k); let T = 0;
+    api.look(A, LA, 52);
+    const tell = what => { try { parent.postMessage({ apexus: what }, location.origin); } catch (e) {} };
+    let last = 0, ema = 16, slow = false;   // 画质自动降到底还是不到二十帧，就告诉首页换回静态画面，免得拖慢整页
+    api.state.updates.push(dt => {
+      T += dt; const k = .5 - .5 * Math.cos(T * Math.PI / 24); api.look(mix(A, B, k), mix(LA, LB, k), 52);
+      const now = performance.now(); if (last) ema += (Math.min(500, now - last) - ema) * .05; last = now;
+      if (!slow && T > 12 && ema > 55) { slow = true; tell('attract-slow'); }
+    });
+    setTimeout(() => tell('attract-ready'), 1200);
+  }
 </script>
 </body>
 </html>

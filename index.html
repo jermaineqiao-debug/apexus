@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Apexus</title>
-<meta name="claude:search" content="Apexus is the home page of a browser 3D educational role-playing game. It explains the idea (six sects each guard a law of nature, and trials are real AP and first-year college problems), shows scenes rendered from the game, describes how a trial works, and links to a playable demo. The page is in English and Chinese. Also called 阿佩克斯, a calculus RPG or a STEM wuxia game.">
+<meta name="claude:search" content="Apexus is the home page of a browser 3D educational role-playing game. A dark, cinematic page: a full-screen scene from the game behind a gold title, a showcase of six sects that each guard a law of nature, how a trial works, a strip of scenes, the state of the prototype, and a button to play the demo. In English and Chinese. Also called 阿佩克斯, a calculus RPG or a STEM wuxia game.">
 <meta name="description" content="Apexus is a 3D role-playing game that runs in the browser. The laws of nature are schools of magic, and every trial is a real AP or first-year college problem. Twelve courses, playable in English and Chinese.">
+<meta name="theme-color" content="#0a1017">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2730%27 fill=%27%23a3301f%27/%3E%3Ctext x=%2732%27 y=%2745%27 font-size=%2738%27 text-anchor=%27middle%27 fill=%27%23fff%27 font-family=%27Georgia,serif%27%3EA%3C/text%3E%3C/svg%3E">
 <link rel="preload" as="image" href="site/img/hero.jpg">
 <link rel="stylesheet" href="site/site.css">
@@ -20,128 +21,119 @@
 </head>
 <body>
 
-<header class="top on-dark">
+<!-- 标题字的矢量字形（取自思源宋体，SIL OFL 许可）和金色渐变，全页共用 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff6d2"/><stop offset=".38" stop-color="#ecca76"/><stop offset=".62" stop-color="#b98a2c"/><stop offset=".8" stop-color="#e9c66f"/><stop offset="1" stop-color="#8f6418"/>
+    </linearGradient>
+    <symbol id="wm-latin" viewBox="0 -760 4913 800"><g transform="scale(1 -1)"><path transform="translate(0 0)" d="M330 631 444 277H218ZM414 0H725V32L641 40L404 740H330L97 42L13 32V0H238V32L143 43L207 244H455L520 42L414 32Z"/><path transform="translate(885 0)" d="M48 704 147 695C148 595 148 495 148 393V342C148 241 148 140 147 41L48 32V0H381V32L269 42L268 299H319C540 299 627 396 627 520C627 654 540 735 339 735H48ZM268 333V393C268 496 268 599 269 700H335C455 700 513 638 513 520C513 410 454 333 316 333Z"/><path transform="translate(1695 0)" d="M550 548H599L595 735H48V704L147 695C148 595 148 495 148 393V342C148 241 148 140 147 41L48 32V0H614L617 192H570L534 36H269C268 138 268 241 268 357H429L443 255H483V496H443L429 391H268C268 499 268 600 269 699H516Z"/><path transform="translate(2505 0)" d="M436 704 537 693 383 439 233 695 335 704V735H24V704L101 697L306 349L105 43L13 32V0H257V32L155 44L324 318L487 41L385 32V0H701V32L618 40L400 410L583 694L677 704V735H436Z"/><path transform="translate(3370 0)" d="M511 704 630 692 632 310C633 122 567 47 439 47C322 47 255 114 255 299V397C255 497 255 597 256 695L360 704V735H42V704L134 696C136 596 136 496 136 397V284C136 64 245 -18 407 -18C577 -18 670 83 671 296L674 692L774 704V735H511Z"/><path transform="translate(4329 0)" d="M272 -18C438 -18 539 65 539 193C539 299 489 357 338 421L290 442C215 475 171 514 171 587C171 670 235 715 326 715C360 715 386 709 414 695L449 547H498L504 698C453 733 392 753 314 753C172 753 66 684 66 555C66 446 132 381 257 327L301 308C399 267 432 229 432 159C432 70 366 21 262 21C215 21 181 27 143 45L106 199H58L52 41C105 6 189 -18 272 -18Z"/></g></symbol>
+    <symbol id="wm-cjk" viewBox="0 -900 4360 1040"><g transform="scale(1 -1)"><path transform="translate(0 0)" d="M409 584V150H426C476 150 525 176 525 188V267H587V180H607C646 180 704 202 705 210V539C723 543 735 551 741 558L631 642L577 584H529L409 632ZM587 295H525V556H587ZM66 772V-96H90C156 -96 196 -65 196 -55V209C212 203 223 194 229 184C238 167 242 118 242 82C357 83 394 145 394 242C394 325 347 425 243 487C298 548 361 648 397 708C421 709 435 712 442 722L434 729H770V78C770 66 764 58 747 58C719 58 588 66 588 66V53C652 43 677 27 697 6C717 -15 725 -49 727 -95C885 -84 910 -19 910 73V729H959C974 729 986 734 988 745C938 789 854 853 854 853L780 757H404L319 835L254 772H210L66 825ZM196 744H263C254 666 234 550 218 484C259 422 274 347 274 280C274 252 268 236 256 229C250 225 245 224 236 224H196Z"/><path transform="translate(1120 0)" d="M315 785V511C315 316 310 91 223 -87L234 -94C427 72 436 326 436 512V620L443 595H558V481H531L444 518V43H457C492 43 527 62 527 71V453H558V-64H573C616 -64 643 -45 644 -39V154C651 148 656 141 660 131C666 114 668 84 668 53C746 61 754 104 754 177V449C761 450 767 453 771 456C773 273 785 106 819 8C839 -53 886 -112 949 -90C979 -79 984 -33 963 46L977 245L967 247C959 212 946 167 934 133C929 119 923 118 919 133C888 233 885 547 901 726C925 731 939 738 946 746L825 848L762 775H455L315 824V815L156 858C130 665 74 447 19 307L31 300C56 324 79 351 101 379V-95H125C175 -95 230 -68 231 -59V553C251 556 259 563 263 572L226 586C255 647 280 714 303 785L315 787ZM644 177V453H673V191C673 180 670 176 662 176ZM771 466 699 518 666 481H644V595H752C760 595 767 597 771 601ZM679 696 624 623H436V747H773L771 617C734 652 679 696 679 696Z"/><path transform="translate(2240 0)" d="M171 563V242H191C237 242 288 262 305 276C292 114 226 -5 29 -88L32 -99C333 -44 447 92 464 314H521V43C521 -47 546 -70 658 -70H756C927 -70 973 -43 973 12C973 38 965 54 929 68L926 200H916C893 137 875 92 863 74C856 63 850 60 836 59C822 59 798 59 772 59H690C663 59 658 63 658 77V314H681V251H706C757 251 825 283 826 293V512C847 516 859 526 865 534L735 632L671 563H570V692H920C935 692 947 697 950 708C898 752 812 815 812 815L736 720H570V814C598 818 604 828 606 842L425 856V720H56L64 692H425V563H321L171 620ZM681 342H313V535H681Z"/><path transform="translate(3360 0)" d="M149 190C119 81 63 -22 8 -84L17 -93C114 -56 200 4 266 96C288 92 303 98 309 110ZM309 174 301 168C337 128 374 64 384 6C502 -74 604 152 309 174ZM327 841V685H232V802C255 806 262 815 264 827L100 842V685H29L37 657H100V226H15L23 198H553C542 97 517 1 463 -82L473 -93C681 39 692 241 692 416V475H770V-95H795C865 -95 905 -67 906 -59V475H962C976 475 987 480 990 491C947 532 873 593 873 593L808 503H692V700C775 708 863 722 920 736C952 725 975 727 988 738L849 856C815 822 752 773 694 734L562 776V682C535 716 492 762 492 762L461 708V800C486 804 492 813 494 826ZM562 663V418C562 360 561 302 557 244C528 278 494 312 494 312L461 256V657H544C552 657 558 659 562 663ZM232 657H327V548H232ZM232 226V373H327V226ZM232 520H327V401H232Z"/></g></symbol>
+  </defs>
+</svg>
+
+<header class="bar" id="bar">
   <div class="wrap">
-    <a class="mark" href="#top"><b>Apexus</b><i>阿佩克斯</i></a>
+    <a class="mark" href="#top" aria-label="Apexus"><svg viewBox="0 0 4913 800" aria-hidden="true"><use href="#wm-latin"/></svg></a>
     <nav aria-label="Sections">
-      <a href="#concept"><span class="en">Concept</span><span class="zh">构思</span></a>
-      <a href="#art"><span class="en">Art</span><span class="zh">美术</span></a>
-      <a href="#systems"><span class="en">Systems</span><span class="zh">系统</span></a>
+      <a href="#concept"><span class="en">World</span><span class="zh">世界</span></a>
+      <a href="#sects"><span class="en">Sects</span><span class="zh">宗门</span></a>
+      <a href="#systems"><span class="en">Trials</span><span class="zh">试炼</span></a>
+      <a href="#art"><span class="en">Scenes</span><span class="zh">画面</span></a>
       <a href="#status"><span class="en">Status</span><span class="zh">现状</span></a>
     </nav>
     <button class="lang" id="lang" type="button"><span class="en">中文</span><span class="zh">English</span></button>
+    <a class="btn small" href="play.html?res=1k"><span class="en">Play</span><span class="zh">试玩</span></a>
   </div>
 </header>
 
-<section class="hero on-dark" id="top">
-  <img src="site/img/hero.jpg" width="1600" height="900" alt="">
-  <div class="wrap">
-    <h1><span class="en">Apexus</span><span class="zh">阿佩克斯</span></h1>
-    <p class="lede en">A 3D role-playing game where the laws of nature are schools of magic, and every trial is a real AP or first-year college problem.</p>
-    <p class="lede zh">一款网页 3D 角色扮演游戏。自然法则是各宗门的功法，每一道试炼都是真实的 AP 或大一课程题目。</p>
+<section class="hero" id="top">
+  <img class="still" src="site/img/hero.jpg" width="1920" height="1080" alt="">
+  <iframe id="live" title="" tabindex="-1" aria-hidden="true"></iframe>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="wrap hero-in">
+    <h1 class="lockup">
+      <span class="sr">Apexus 阿佩克斯</span>
+      <svg class="wm wm-latin" viewBox="0 0 4913 800" aria-hidden="true"><use href="#wm-latin"/></svg>
+      <svg class="wm wm-cjk" viewBox="0 0 4360 1040" aria-hidden="true"><use href="#wm-cjk"/></svg>
+    </h1>
+    <p class="lede en">The laws of nature are schools of magic. Every trial is a real AP or first-year college problem, and the world changes when you solve it.</p>
+    <p class="lede zh">自然法则是各宗门的功法。每一道试炼都是真实的 AP 或大一课程题目，解开它，天地随之而变。</p>
     <div class="acts">
-      <a class="btn" href="play.html"><span class="en">Play the demo</span><span class="zh">开始试玩</span></a>
-      <a class="textlink" href="#concept"><span class="en">See how it works</span><span class="zh">了解它怎么运作</span></a>
+      <a class="btn" href="play.html?res=1k"><span class="en">Play the demo</span><span class="zh">开始试玩</span></a>
+      <a class="btn line" href="#concept"><span class="en">Enter the world</span><span class="zh">走进这个世界</span></a>
     </div>
-    <p class="fine en">Runs in a desktop browser, with nothing to install. Twelve courses, in English and Chinese.</p>
-    <p class="fine zh">在电脑浏览器里直接运行，不用安装。十二门课，中英文可切换。</p>
+    <p class="fine en">Free. Runs in a desktop browser with nothing to install. Twelve courses, in English and Chinese.</p>
+    <p class="fine zh">免费。在电脑浏览器里直接运行，不用安装。十二门课，中英文可切换。</p>
+  </div>
+  <div class="wrap hero-foot">
+    <a class="cue" href="#concept"><span class="en">Scroll</span><span class="zh">向下</span></a>
+    <div class="livebox" id="livebox">
+      <span class="dot" aria-hidden="true"></span>
+      <span id="live-note"><span class="en">The background is the game, running live in your browser</span><span class="zh">背景就是游戏本身，正在你的浏览器里实时运行</span></span>
+      <button type="button" id="live-toggle"><span class="en">Pause</span><span class="zh">暂停</span></button>
+    </div>
   </div>
 </section>
 
 <main>
 
-<section class="band" id="concept">
+<section class="band creed" id="concept" data-glyph="道">
   <div class="wrap">
-    <div class="rail" aria-hidden="true">构思<small class="en">Concept</small></div>
-    <div>
-      <h2 class="en">Learn the law, and the world answers</h2>
-      <h2 class="zh">学会一条法则，世界就回应你</h2>
-      <div class="prose">
-        <p class="en">AP and first-year STEM courses are usually practiced as lists of problems. Apexus puts the same problems inside a world that depends on them. Six sects each guard one law of nature. The Entropy Order wants a world that stops changing, and its envoys are sealing those laws away one array at a time. You break an array by solving the mathematics, physics, chemistry, biology, code or economics that holds it together.</p>
-        <p class="en">Every solved trial changes the scene in front of you. Swords rise, lightning masts light, a furnace turns white. Understanding has a result you can see.</p>
-        <p class="zh">AP 和大一的理科课程，平时是一页一页的习题。阿佩克斯把同样的题目放进一个靠它们运转的世界：六个宗门各守一条自然法则；熵蚀教团想要一个不再变化的世界，它的使者正用一座座法阵把这些法则封起来。要破阵，就得真的解出撑着这座阵的数学、物理、化学、生物、程序或经济学。</p>
-        <p class="zh">每破一道试炼，眼前的场景就变一次：剑升起来，引雷柱亮起来，炉火由红转白。学懂了，是看得见的。</p>
-      </div>
-
-      <h3><span class="en">Six laws, six sects</span><span class="zh">六条法则，六个宗门</span></h3>
-      <div class="seals" role="tablist" aria-label="Sects" id="seals">
-        <button class="seal" role="tab" type="button" aria-selected="true" data-i="0"><span class="glyph">数</span><span class="name"><span class="en">Number</span><span class="zh">剑阁</span></span></button>
-        <button class="seal" role="tab" type="button" aria-selected="false" data-i="1"><span class="glyph">力</span><span class="name"><span class="en">Force</span><span class="zh">雷音堡</span></span></button>
-        <button class="seal" role="tab" type="button" aria-selected="false" data-i="2"><span class="glyph">质</span><span class="name"><span class="en">Matter</span><span class="zh">丹鼎门</span></span></button>
-        <button class="seal" role="tab" type="button" aria-selected="false" data-i="3"><span class="glyph">生</span><span class="name"><span class="en">Life</span><span class="zh">药王谷</span></span></button>
-        <button class="seal" role="tab" type="button" aria-selected="false" data-i="4"><span class="glyph">理</span><span class="name"><span class="en">Logic</span><span class="zh">机巧城</span></span></button>
-        <button class="seal" role="tab" type="button" aria-selected="false" data-i="5"><span class="glyph">势</span><span class="name"><span class="en">Trend</span><span class="zh">天机楼</span></span></button>
-      </div>
-
-      <div class="sect" id="sect" role="tabpanel">
-        <figure><img id="sect-img" src="site/img/jiange.jpg" width="1280" height="720" alt="" loading="lazy"></figure>
-        <div class="facts">
-          <div>
-            <div class="title" id="sect-title"><span class="en">Infinite Sword Pavilion</span><span class="zh">无限剑阁</span></div>
-            <div class="region" id="sect-region"><span class="en">Central Plains, on a snow peak</span><span class="zh">中州，雪山之巅</span></div>
-          </div>
-          <p id="sect-law"><span class="en">Calculus is swordsmanship here. A limit is where the blade is aimed, the Splitting Sword differentiates, and the Gathering Sword integrates.</span><span class="zh">在这里，微积分就是剑法：极限是剑锋所指，析剑求导，聚剑求积。</span></p>
-          <dl>
-            <div><dt><span class="en">Courses taught here</span><span class="zh">这里教的课</span></dt>
-              <dd id="sect-courses"><span class="en">AP Precalculus, AP Calculus AB, AP Calculus BC, Calculus III, Differential Equations, Linear Algebra</span><span class="zh">AP Precalculus、AP Calculus AB、AP Calculus BC、多元微积分、微分方程、线性代数</span></dd></div>
-            <div><dt><span class="en">What the world does as you learn</span><span class="zh">学的过程中，世界怎么变</span></dt>
-              <dd id="sect-mech"><span class="en">Each stele you light raises one of nine swords. Light all nine and they lift into a ring above the hall while the sea of cloud sinks away.</span><span class="zh">每点亮一座碑，就有一柄剑升起；九座全亮，九剑升空成环，云海随之落下。</span></dd></div>
-          </dl>
-        </div>
-      </div>
+    <div class="kicker"><span class="en">The world</span><span class="zh">世界</span></div>
+    <h2 class="en">Learn the law, and the world answers</h2>
+    <h2 class="zh">学会一条法则，世界就回应你</h2>
+    <div class="prose">
+      <p class="en">AP and first-year STEM courses are usually practiced as lists of problems. Apexus puts the same problems inside a world that depends on them. Six sects each guard one law of nature. The Entropy Order wants a world that stops changing, and its envoys are sealing those laws away one array at a time.</p>
+      <p class="en">You break an array by solving the mathematics, physics, chemistry, biology, code or economics that holds it together. Every solved trial changes the scene in front of you. Swords rise, lightning masts light, a furnace turns white. Understanding has a result you can see.</p>
+      <p class="zh">AP 和大一的理科课程，平时是一页一页的习题。阿佩克斯把同样的题目放进一个靠它们运转的世界：六个宗门各守一条自然法则；熵蚀教团想要一个不再变化的世界，它的使者正用一座座法阵把这些法则封起来。</p>
+      <p class="zh">要破阵，就得真的解出撑着这座阵的数学、物理、化学、生物、程序或经济学。每破一道试炼，眼前的场景就变一次：剑升起来，引雷柱亮起来，炉火由红转白。学懂了，是看得见的。</p>
     </div>
   </div>
 </section>
 
-<section class="band" id="art">
-  <div class="wrap">
-    <div class="rail" aria-hidden="true">美术<small class="en">Art</small></div>
-    <div>
-      <h2 class="en">A place worth walking through</h2>
-      <h2 class="zh">一个值得走进去的地方</h2>
-      <div class="prose">
-        <p class="en">The courts follow the form of Chinese mountain temples: stone terraces, marble balustrades, timber halls under tiered roofs. Each sect stands in its own landscape, from a snow peak and a red desert to sea islands, a misty green valley and a city of towers and gears. Every image on this page is a frame from the game.</p>
-        <p class="zh">各宗门的坪台取中式山门的形制：石砌台基、汉白玉栏杆、重檐的木构大殿。每个宗门有自己的天地，从雪山、红岩戈壁，到海岛、青山雾谷和塔林巨轮的机巧城。本页所有图片都是游戏里的画面。</p>
+<section class="sects" id="sects">
+  <div class="sects-bg" aria-hidden="true"><img id="sbg-a" class="on" src="site/img/jiange.jpg" alt="" loading="lazy"><img id="sbg-b" src="" alt=""></div>
+  <div class="wrap sects-in">
+    <div class="sects-head">
+      <div class="kicker"><span class="en">Six laws, six sects</span><span class="zh">六条法则，六个宗门</span></div>
+      <h2 class="en">Choose a law</h2>
+      <h2 class="zh">选一条法则</h2>
+    </div>
+    <div class="seals" role="tablist" aria-label="Sects" aria-orientation="vertical" id="seals">
+      <button class="seal" role="tab" type="button" aria-selected="true" data-i="0"><span class="glyph">数</span><span class="name"><b><span class="en">Number</span><span class="zh">数 · 剑阁</span></b><small><span class="en">Infinite Sword Pavilion</span><span class="zh">无限剑阁</span></small></span></button>
+      <button class="seal" role="tab" type="button" aria-selected="false" data-i="1"><span class="glyph">力</span><span class="name"><b><span class="en">Force</span><span class="zh">力 · 雷音堡</span></b><small><span class="en">Thunderforge Citadel</span><span class="zh">天工雷音堡</span></small></span></button>
+      <button class="seal" role="tab" type="button" aria-selected="false" data-i="2"><span class="glyph">质</span><span class="name"><b><span class="en">Matter</span><span class="zh">质 · 丹鼎门</span></b><small><span class="en">Elemental Cauldron Sect</span><span class="zh">元素丹鼎门</span></small></span></button>
+      <button class="seal" role="tab" type="button" aria-selected="false" data-i="3"><span class="glyph">生</span><span class="name"><b><span class="en">Life</span><span class="zh">生 · 药王谷</span></b><small><span class="en">Valley of the Medicine King</span><span class="zh">万灵药王谷</span></small></span></button>
+      <button class="seal" role="tab" type="button" aria-selected="false" data-i="4"><span class="glyph">理</span><span class="name"><b><span class="en">Logic</span><span class="zh">理 · 机巧城</span></b><small><span class="en">City of Logic and Mechanism</span><span class="zh">逻辑机巧城</span></small></span></button>
+      <button class="seal" role="tab" type="button" aria-selected="false" data-i="5"><span class="glyph">势</span><span class="name"><b><span class="en">Trend</span><span class="zh">势 · 天机楼</span></b><small><span class="en">Tower of Myriad Treasures</span><span class="zh">万宝天机楼</span></small></span></button>
+    </div>
+    <div class="sect-info" id="sect" role="tabpanel">
+      <div>
+        <div class="title" id="sect-title"><span class="en">Infinite Sword Pavilion</span><span class="zh">无限剑阁</span></div>
+        <div class="region" id="sect-region"><span class="en">Central Plains, on a snow peak</span><span class="zh">中州，雪山之巅</span></div>
       </div>
-
-      <div class="gallery" id="gallery" tabindex="0" aria-label="Scenes from the game">
-        <figure><img src="site/img/boss.jpg" width="1280" height="720" alt="" loading="lazy">
-          <figcaption><span class="en">Before the last trial of each course, an envoy of the Entropy Order waits at the hall.</span><span class="zh">每门课的最后一关之前，熵蚀教团的使者等在殿前。</span></figcaption></figure>
-        <figure><img src="site/img/view-sea.jpg" width="1280" height="720" alt="" loading="lazy">
-          <figcaption><span class="en">The Elemental Cauldron Sect looks out over open sea.</span><span class="zh">元素丹鼎门面朝大海。</span></figcaption></figure>
-        <figure><img src="site/img/view-city.jpg" width="1280" height="720" alt="" loading="lazy">
-          <figcaption><span class="en">Towers and giant gears in the haze around the City of Logic and Mechanism.</span><span class="zh">逻辑机巧城外，雾里的高塔与巨轮。</span></figcaption></figure>
-      </div>
-      <div class="gal-nav">
-        <button type="button" id="gal-prev"><span class="en">Previous</span><span class="zh">上一张</span></button>
-        <button type="button" id="gal-next"><span class="en">Next</span><span class="zh">下一张</span></button>
-      </div>
-
-      <div class="notes">
-        <div><h3><span class="en">Real materials</span><span class="zh">真实的材质</span></h3>
-          <p class="en">Stone, plaster, roof tile and snow use photo-scanned textures, so surfaces hold up when you walk right up to them.</p>
-          <p class="zh">石板、灰泥、屋瓦和积雪用的是实拍扫描的贴图，走到跟前细看也经得住。</p></div>
-        <div><h3><span class="en">Light from a real sky</span><span class="zh">来自真实天空的光</span></h3>
-          <p class="en">Sun, shadow and ambient light come from a photographed sky, with soft contact shadows and a gentle bloom on lamps and lit inscriptions.</p>
-          <p class="zh">日光、阴影和环境光都取自一张实拍的全景天空，再加上接触阴影，以及灯火与碑文上的微微光晕。</p></div>
-        <div><h3><span class="en">A world that loosens</span><span class="zh">会松动的天地</span></h3>
-          <p class="en">At the start the air is still and the fog is thick. With each stele you light, snow, waves and mechanisms move a little more freely.</p>
-          <p class="zh">开始时空气凝滞、雾气浓重。每点亮一座碑，飘雪、海浪和机关就动得更自在一分。</p></div>
-      </div>
+      <p id="sect-law"><span class="en">Calculus is swordsmanship here. A limit is where the blade is aimed, the Splitting Sword differentiates, and the Gathering Sword integrates.</span><span class="zh">在这里，微积分就是剑法：极限是剑锋所指，析剑求导，聚剑求积。</span></p>
+      <dl>
+        <div><dt><span class="en">Courses taught here</span><span class="zh">这里教的课</span></dt>
+          <dd id="sect-courses"><span class="en">AP Precalculus, AP Calculus AB, AP Calculus BC, Calculus III, Differential Equations, Linear Algebra</span><span class="zh">AP Precalculus、AP Calculus AB、AP Calculus BC、多元微积分、微分方程、线性代数</span></dd></div>
+        <div><dt><span class="en">What the world does as you learn</span><span class="zh">学的过程中，世界怎么变</span></dt>
+          <dd id="sect-mech"><span class="en">Each stele you light raises one of nine swords. Light all nine and they lift into a ring above the hall while the sea of cloud sinks away.</span><span class="zh">每点亮一座碑，就有一柄剑升起；九座全亮，九剑升空成环，云海随之落下。</span></dd></div>
+      </dl>
     </div>
   </div>
 </section>
 
-<section class="band" id="systems">
+<section class="band trial" id="systems" data-glyph="试">
   <div class="wrap">
-    <div class="rail" aria-hidden="true">系统<small class="en">Systems</small></div>
-    <div>
-      <h2 class="en">One trial, four moves</h2>
-      <h2 class="zh">一道试炼，四步</h2>
-      <div class="prose">
-        <p class="en">Each course has nine trials. You walk up to a stele, hear what the envoy has done to the place, read a short scroll on the idea you need, and try it on an interactive figure. Then the questions come in up to four stages, each building on the last.</p>
-        <p class="zh">每门课九道试炼。走到碑前，先听一段使者在此地做了什么的缘起，读一卷讲清所需知识的短卷轴，在互动图示上动手试一试，然后分最多四步答题，一步接着一步。</p>
-      </div>
+    <div class="kicker"><span class="en">Trials</span><span class="zh">试炼</span></div>
+    <h2 class="en">One trial, four moves</h2>
+    <h2 class="zh">一道试炼，四步</h2>
+    <div class="prose">
+      <p class="en">Each course has nine trials. You walk up to a stele, hear what the envoy has done to the place, read a short scroll on the idea you need, and try it on an interactive figure. Then the questions come in up to four stages, each building on the last.</p>
+      <p class="zh">每门课九道试炼。走到碑前，先听一段使者在此地做了什么的缘起，读一卷讲清所需知识的短卷轴，在互动图示上动手试一试，然后分最多四步答题，一步接着一步。</p>
+    </div>
+    <div class="trial-grid">
       <ol class="moves">
         <li><div class="step"><span class="en">Observe</span><span class="zh">观测</span><i class="en">观测</i></div>
           <p class="en">Read the situation and name what is going on.</p><p class="zh">看清局面，说出这是什么。</p></li>
@@ -152,46 +144,95 @@
         <li><div class="step"><span class="en">Break</span><span class="zh">破阵</span><i class="en">破阵</i></div>
           <p class="en">Use the result on the array. The stele lights and the sect's mechanism advances.</p><p class="zh">用结果破阵。碑文亮起，宗门的机关向前一步。</p></li>
       </ol>
-      <div class="prose">
-        <p class="en">A wrong answer names the mistake that leads to that choice, so a miss still teaches something.</p>
-        <p class="zh">答错时，游戏会说出选这一项背后那种想错的思路，错也错得明白。</p>
-      </div>
-
-      <figure class="shot">
-        <img class="en" src="site/img/trial-en.jpg" width="1180" height="700" alt="The trial panel in English: a knowledge scroll, an interactive figure with a slider, and a multiple-choice question." loading="lazy">
-        <img class="zh" src="site/img/trial-zh.jpg" width="1180" height="700" alt="中文的试炼面板：知识卷轴、带滑块的互动图示和一道选择题。" loading="lazy">
-        <figcaption><span class="en">The trial panel: scroll, interactive figure and question, with the court still visible behind it.</span><span class="zh">试炼面板：卷轴、互动图示和题目，身后仍是那座坪台。</span></figcaption>
+      <figure class="frame">
+        <img class="en" src="site/img/trial-en.jpg" width="1180" height="700" alt="The trial panel in English: an interactive figure with a slider and a multiple-choice question, with the stele and the court behind it." loading="lazy">
+        <img class="zh" src="site/img/trial-zh.jpg" width="1180" height="700" alt="中文的试炼面板：带滑块的互动图示和一道选择题，身后是试炼碑和坪台。" loading="lazy">
+        <figcaption><span class="en">The trial panel: interactive figure and question, with the court still visible behind it.</span><span class="zh">试炼面板：互动图示和题目，身后仍是那座坪台。</span></figcaption>
       </figure>
+    </div>
+    <p class="afterword en">A wrong answer names the mistake that leads to that choice, so a miss still teaches something.</p>
+    <p class="afterword zh">答错时，游戏会说出选这一项背后那种想错的思路，错也错得明白。</p>
+    <ul class="tally">
+      <li><b>12</b><span><span class="en">courses, from AP Precalculus to Linear Algebra</span><span class="zh">门课，从 AP Precalculus 到线性代数</span></span></li>
+      <li><b>108</b><span><span class="en">trials, nine in every course</span><span class="zh">道试炼，每门课九道</span></span></li>
+      <li><b>336</b><span><span class="en">questions, each with its own explanation</span><span class="zh">道题，每题都有自己的解析</span></span></li>
+      <li><b>108</b><span><span class="en">interactive figures you can move</span><span class="zh">张可以动手的互动图示</span></span></li>
+    </ul>
+  </div>
+</section>
 
-      <h3><span class="en">What is in the demo</span><span class="zh">试玩版里有什么</span></h3>
-      <dl class="spec">
-        <div><dt><span class="en">Courses</span><span class="zh">课程</span></dt>
-          <dd><span class="en"><span class="num">12</span>: AP Precalculus, Calculus AB, Calculus BC, Physics C Mechanics, Physics C Electricity and Magnetism, Chemistry, Biology, Computer Science A and Economics, plus Calculus III, Differential Equations and Linear Algebra.</span><span class="zh"><span class="num">12</span> 门：AP 的 Precalculus、Calculus AB、Calculus BC、Physics C 力学、Physics C 电磁、Chemistry、Biology、Computer Science A、Economics，加上大一的多元微积分、微分方程和线性代数。</span></dd></div>
-        <div><dt><span class="en">Content</span><span class="zh">内容量</span></dt>
-          <dd class="num"><span class="en">108 trials, 336 questions and 108 interactive figures.</span><span class="zh">108 道试炼，336 道题，108 张互动图示。</span></dd></div>
-        <div><dt><span class="en">Languages</span><span class="zh">语言</span></dt>
-          <dd><span class="en">English and Chinese. Switch at any time inside the game.</span><span class="zh">中文和英文，游戏里随时切换。</span></dd></div>
-        <div><dt><span class="en">Progress</span><span class="zh">进度</span></dt>
-          <dd><span class="en">Saved separately for each course in your own browser. No account.</span><span class="zh">每门课的进度分开保存在你自己的浏览器里，不需要账号。</span></dd></div>
-        <div><dt><span class="en">Graphics</span><span class="zh">画质</span></dt>
-          <dd><span class="en">Three quality levels. The game steps down by itself if the frame rate falls.</span><span class="zh">三档画质；帧率掉下来时会自动降一档。</span></dd></div>
-        <div><dt><span class="en">Technology</span><span class="zh">技术</span></dt>
-          <dd><span class="en">WebGL with three.js. Plain JavaScript modules with no build step, served as static files.</span><span class="zh">WebGL 与 three.js；原生 JavaScript 模块，没有构建步骤，纯静态文件即可托管。</span></dd></div>
-        <div><dt><span class="en">How it is built</span><span class="zh">怎么做出来的</span></dt>
-          <dd><span class="en">Designed and directed by one student. Most of the code and course text was written with AI assistance. Work is split into task files and reviewed branches, and every release passes automated play-throughs of all twelve courses in both languages.</span><span class="zh">由一名学生设计和主导；大部分代码和课程文字是在 AI 协助下写成的。工作拆成任务文件和经过审查的分支，每次发布前都要通过十二门课、两种语言的自动通关测试。</span></dd></div>
-      </dl>
+<section class="band art" id="art" data-glyph="境">
+  <div class="wrap">
+    <div class="kicker"><span class="en">Scenes</span><span class="zh">画面</span></div>
+    <h2 class="en">A place worth walking through</h2>
+    <h2 class="zh">一个值得走进去的地方</h2>
+    <div class="prose">
+      <p class="en">The courts follow the form of Chinese mountain temples: stone terraces, marble balustrades, timber halls under tiered roofs. Each sect stands in its own landscape, from a snow peak and a red desert to sea islands, a misty green valley and a city of towers and gears. Every image on this page is a frame from the game.</p>
+      <p class="zh">各宗门的坪台取中式山门的形制：石砌台基、汉白玉栏杆、重檐的木构大殿。每个宗门有自己的天地，从雪山、红岩戈壁，到海岛、青山雾谷和塔林巨轮的机巧城。本页所有图片都是游戏里的画面。</p>
+    </div>
+  </div>
+  <div class="film" id="film" tabindex="0" aria-label="Scenes from the game">
+    <figure><img src="site/img/film-boss.jpg" width="1600" height="900" alt="" loading="lazy">
+      <figcaption><span class="en">Before the last trial of each course, an envoy of the Entropy Order waits at the hall.</span><span class="zh">每门课的最后一关之前，熵蚀教团的使者等在殿前。</span></figcaption></figure>
+    <figure><img src="site/img/film-storm.jpg" width="1600" height="900" alt="" loading="lazy">
+      <figcaption><span class="en">Thunderforge Citadel. Arcs jump between the lightning masts once they are lit.</span><span class="zh">天工雷音堡：引雷柱点亮之后，柱间电弧跳动。</span></figcaption></figure>
+    <figure><img src="site/img/film-furnace.jpg" width="1600" height="900" alt="" loading="lazy">
+      <figcaption><span class="en">The furnace of the Elemental Cauldron Sect. Its steam thickens as the trials go on.</span><span class="zh">元素丹鼎门的丹炉。试炼越往后，炉汽越浓。</span></figcaption></figure>
+    <figure><img src="site/img/film-sea.jpg" width="1470" height="630" alt="" loading="lazy">
+      <figcaption><span class="en">Beyond the Cauldron Sect’s balustrade, islands in open sea.</span><span class="zh">丹鼎门的栏杆之外，是海和海上的岛。</span></figcaption></figure>
+    <figure><img src="site/img/film-scales.jpg" width="1600" height="900" alt="" loading="lazy">
+      <figcaption><span class="en">The great balance of the Tower of Myriad Treasures, under strings of lanterns.</span><span class="zh">万宝天机楼的大天平，头顶是成串的灯笼。</span></figcaption></figure>
+    <figure><img src="site/img/film-towers.jpg" width="1600" height="900" alt="" loading="lazy">
+      <figcaption><span class="en">Lit towers stand around the City of Logic and Mechanism.</span><span class="zh">逻辑机巧城四周，高塔亮着灯。</span></figcaption></figure>
+    <figure><img src="site/img/film-gears.jpg" width="1470" height="630" alt="" loading="lazy">
+      <figcaption><span class="en">Giant gears turn in the haze beyond the city.</span><span class="zh">城外的雾里，巨轮在转。</span></figcaption></figure>
+    <figure><img src="site/img/film-valley.jpg" width="1600" height="900" alt="" loading="lazy">
+      <figcaption><span class="en">The Valley of the Medicine King, with moss spreading across the court.</span><span class="zh">万灵药王谷，青苔爬满坪台。</span></figcaption></figure>
+  </div>
+  <div class="wrap">
+    <div class="film-nav">
+      <button type="button" class="btn line small" id="film-prev"><span class="en">Previous</span><span class="zh">上一张</span></button>
+      <button type="button" class="btn line small" id="film-next"><span class="en">Next</span><span class="zh">下一张</span></button>
+    </div>
+    <div class="notes">
+      <div><h3><span class="en">Real materials</span><span class="zh">真实的材质</span></h3>
+        <p class="en">Stone, plaster, roof tile and snow use photo-scanned textures, so surfaces hold up when you walk right up to them.</p>
+        <p class="zh">石板、灰泥、屋瓦和积雪用的是实拍扫描的贴图，走到跟前细看也经得住。</p></div>
+      <div><h3><span class="en">Light from a real sky</span><span class="zh">来自真实天空的光</span></h3>
+        <p class="en">Sun, shadow and ambient light come from a photographed sky, with soft contact shadows and a gentle bloom on lamps and lit inscriptions.</p>
+        <p class="zh">日光、阴影和环境光都取自一张实拍的全景天空，再加上接触阴影，以及灯火与碑文上的微微光晕。</p></div>
+      <div><h3><span class="en">A world that loosens</span><span class="zh">会松动的天地</span></h3>
+        <p class="en">At the start the air is still and the fog is thick. With each stele you light, snow, waves and mechanisms move a little more freely.</p>
+        <p class="zh">开始时空气凝滞、雾气浓重。每点亮一座碑，飘雪、海浪和机关就动得更自在一分。</p></div>
     </div>
   </div>
 </section>
 
-<section class="band" id="status">
+<section class="band ledger" id="status" data-glyph="今">
   <div class="wrap">
-    <div class="rail" aria-hidden="true">现状<small class="en">Status</small></div>
-    <div>
-      <h2 class="en">A playable prototype, December 2026</h2>
-      <h2 class="zh">可玩的原型，2026 年 12 月</h2>
-      <div class="state">
-        <div>
+    <div class="kicker"><span class="en">Status</span><span class="zh">现状</span></div>
+    <h2 class="en">A playable prototype, December 2026</h2>
+    <h2 class="zh">可玩的原型，2026 年 12 月</h2>
+    <div class="ledger-grid">
+      <div class="card">
+        <h3><span class="en">What is in the demo</span><span class="zh">试玩版里有什么</span></h3>
+        <dl class="spec">
+          <div><dt><span class="en">Courses</span><span class="zh">课程</span></dt>
+            <dd><span class="en">AP Precalculus, Calculus AB, Calculus BC, Physics C Mechanics, Physics C Electricity and Magnetism, Chemistry, Biology, Computer Science A and Economics, plus Calculus III, Differential Equations and Linear Algebra.</span><span class="zh">AP 的 Precalculus、Calculus AB、Calculus BC、Physics C 力学、Physics C 电磁、Chemistry、Biology、Computer Science A、Economics，加上大一的多元微积分、微分方程和线性代数。</span></dd></div>
+          <div><dt><span class="en">Languages</span><span class="zh">语言</span></dt>
+            <dd><span class="en">English and Chinese. Switch at any time inside the game.</span><span class="zh">中文和英文，游戏里随时切换。</span></dd></div>
+          <div><dt><span class="en">Progress</span><span class="zh">进度</span></dt>
+            <dd><span class="en">Saved separately for each course in your own browser. No account.</span><span class="zh">每门课的进度分开保存在你自己的浏览器里，不需要账号。</span></dd></div>
+          <div><dt><span class="en">Graphics</span><span class="zh">画质</span></dt>
+            <dd><span class="en">Three quality levels. The game steps down by itself if the frame rate falls.</span><span class="zh">三档画质；帧率掉下来时会自动降一档。</span></dd></div>
+          <div><dt><span class="en">Technology</span><span class="zh">技术</span></dt>
+            <dd><span class="en">WebGL with three.js. Plain JavaScript modules with no build step, served as static files.</span><span class="zh">WebGL 与 three.js；原生 JavaScript 模块，没有构建步骤，纯静态文件即可托管。</span></dd></div>
+          <div><dt><span class="en">How it is built</span><span class="zh">怎么做出来的</span></dt>
+            <dd><span class="en">Designed and directed by one student. Most of the code and course text was written with AI assistance. Work is split into task files and reviewed branches, and every release passes automated play-throughs of all twelve courses in both languages.</span><span class="zh">由一名学生设计和主导；大部分代码和课程文字是在 AI 协助下写成的。工作拆成任务文件和经过审查的分支，每次发布前都要通过十二门课、两种语言的自动通关测试。</span></dd></div>
+        </dl>
+      </div>
+      <div class="stack">
+        <div class="card">
           <h3><span class="en">Works today</span><span class="zh">现在能做到的</span></h3>
           <ul>
             <li><span class="en">All twelve courses can be played from the first trial to the ending.</span><span class="zh">十二门课都能从第一关玩到结语。</span></li>
@@ -200,7 +241,7 @@
             <li><span class="en">Automated tests play every course through in both languages.</span><span class="zh">自动测试会把每门课用两种语言各通关一遍。</span></li>
           </ul>
         </div>
-        <div>
+        <div class="card todo">
           <h3><span class="en">Still to do</span><span class="zh">还没做完的</span></h3>
           <ul>
             <li><span class="en">An independent check of all 336 questions in both languages. This is under way.</span><span class="zh">全部 336 道题的中英文独立校对，正在进行。</span></li>
@@ -216,24 +257,22 @@
 
 </main>
 
-<section class="play on-dark" id="play">
+<section class="finale" id="play">
+  <img src="site/img/finale.jpg" width="1600" height="900" alt="" loading="lazy">
   <div class="wrap">
-   <div>
+    <svg class="wm wm-latin" viewBox="0 0 4913 800" aria-hidden="true"><use href="#wm-latin"/></svg>
     <h2 class="en">Step onto the terrace</h2>
     <h2 class="zh">登上试剑坪</h2>
     <div class="acts">
-      <a class="btn" href="play.html"><span class="en">Play the demo</span><span class="zh">开始试玩</span></a>
-      <a class="btn quiet" href="play.html?res=1k"><span class="en">Play with faster loading</span><span class="zh">用较快的载入方式试玩</span></a>
+      <a class="btn" href="play.html?res=1k"><span class="en">Play the demo</span><span class="zh">开始试玩</span></a>
+      <a class="btn line" href="play.html?res=2k"><span class="en">Play in high detail</span><span class="zh">用高清贴图试玩</span></a>
     </div>
     <div class="need">
-      <p class="en">You need a desktop browser with WebGL 2: a recent Chrome, Edge, Safari or Firefox. The first visit downloads about 60 MB of textures. The faster option uses lighter textures, about 16 MB.</p>
+      <p class="en">You need a desktop browser with WebGL 2: a recent Chrome, Edge, Safari or Firefox. The demo downloads about 16 MB of textures. High detail uses sharper textures, about 60 MB.</p>
       <p class="en">Move with <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>, drag to look around, and press <kbd>E</kbd> at a stele.</p>
-      <p class="zh">需要支持 WebGL 2 的电脑浏览器：较新的 Chrome、Edge、Safari 或 Firefox。第一次打开要下载约 60 MB 的贴图；较快的方式用轻一些的贴图，约 16 MB。</p>
+      <p class="zh">需要支持 WebGL 2 的电脑浏览器：较新的 Chrome、Edge、Safari 或 Firefox。试玩要下载约 16 MB 的贴图；高清贴图更锐利，约 60 MB。</p>
       <p class="zh">用 <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> 走动，按住鼠标拖动转视角，走到碑前按 <kbd>E</kbd>。</p>
     </div>
-   </div>
-   <figure><img src="site/img/leiyin.jpg" width="1280" height="720" alt="" loading="lazy">
-     <figcaption><span class="en">Thunderforge Citadel after the ninth trial: all four masts strike the centre of the court.</span><span class="zh">天工雷音堡，第九关之后：四根引雷柱一齐劈向坪心。</span></figcaption></figure>
   </div>
 </section>
 
@@ -241,8 +280,8 @@
   <div class="wrap">
     <p class="en">Made by Muyang Qiao, a first-year physics student at Michigan State University.</p>
     <p class="zh">作者：Muyang Qiao，密歇根州立大学物理专业一年级学生。</p>
-    <p class="en">Textures and sky from Poly Haven (CC0). Built on three.js (MIT). Trees generated with ez-tree (MIT).</p>
-    <p class="zh">贴图与天空来自 Poly Haven（CC0）；基于 three.js（MIT）；树木由 ez-tree（MIT）生成。</p>
+    <p class="en">Textures and sky from Poly Haven (CC0). Built on three.js (MIT). Trees generated with ez-tree (MIT). Title lettering drawn from Source Han Serif (SIL Open Font License).</p>
+    <p class="zh">贴图与天空来自 Poly Haven（CC0）；基于 three.js（MIT）；树木由 ez-tree（MIT）生成；标题字取自思源宋体（SIL 开放字体许可）。</p>
   </div>
 </footer>
 

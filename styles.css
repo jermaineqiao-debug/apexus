@@ -149,7 +149,20 @@ html[lang="en"] #title .title-box{max-width:800px}
 html[lang="en"] .courses{width:min(740px,90vw);grid-template-columns:repeat(auto-fill,minmax(236px,1fr))}
 html[lang="en"] #zone-name::first-letter{text-transform:uppercase}
 /* 标题页左上角：回网站首页 */
-#home{position:absolute;left:48px;top:28px;color:#e9dfc4;text-decoration:none;font-size:15px;letter-spacing:.04em;opacity:.85}
+#home{display:inline-block;margin:0 0 6px;color:#e9dfc4;text-decoration:none;font-size:15px;letter-spacing:.04em;opacity:.85}
 #home span{margin-left:.6em;opacity:.7;font-size:13px}
 #home:hover,#home:focus-visible{opacity:1;text-decoration:underline}
 #home[hidden]{display:none}
+/* 嵌在首页当背景时（play.html?attract）：只留三维画面 */
+html.attract body > *:not(#view){display:none !important}
+html.attract,html.attract body{background:#0b1118}
+.ghost[hidden]{display:none}
+/* 标题页：出现竖向滚动条时不再横向溢出；标题页上不显示右上角的状态栏 */
+#title .title-box{overflow-x:hidden}
+.courses{max-width:100%}
+body.at-title #stats{visibility:hidden}
+/* 标题页：窗口矮的时候，“开始”那一行始终贴在可见区域的底部 */
+#title .title-box > *{flex-shrink:0}
+#title .title-box .row{position:sticky;bottom:0;z-index:2;align-self:stretch;padding:16px 0 12px;margin:2px 0 0;background:linear-gradient(180deg,rgba(9,14,24,0) 0%,rgba(9,14,24,.92) 40%)}
+#title .title-box{padding-bottom:0}
+#title .title-box .small{padding-bottom:20px}

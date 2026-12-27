@@ -111,6 +111,7 @@ DefaultLoadingManager.onProgress = (url, n, total) => { const sb = $('start'); i
 
 let saved = 'calc-ab'; try { saved = localStorage.getItem('apexus-course') || saved; } catch (e) {}
 pick(saved);
+staticText(); if ($('start').disabled) $('start').textContent = L('载入中…', 'Loading…');   // 场景还在载入时，界面文字也先按当前语言写好
 export const chapter = { act, refresh, pick, isDone, isOpen };
 ready.then(() => {
   sceneReady = true; api.noTourKey = true; $('quality').textContent = qLabel(); $('start').disabled = false; pick(course.id); initTouch(act); staticText();
