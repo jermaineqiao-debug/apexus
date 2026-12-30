@@ -175,26 +175,6 @@ html[lang^="zh"] .sect-info .title { font-family: var(--cjk-head); font-weight: 
 .film figure { margin: 0; flex: 0 0 min(82vw, 1040px); min-width: 0; scroll-snap-align: center; }
 .film img { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; filter: saturate(1.1) contrast(1.06); }
 .film-nav { margin-top: 10px; display: flex; gap: 10px; }
-.notes { margin-top: clamp(40px, 5vw, 64px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); }
-.notes > div { padding: 24px 26px 0 0; }
-.notes > div + div { padding-left: 26px; border-left: 1px solid var(--line); }
-.notes h3 { font-size: 20px; color: var(--gold); }
-.notes p { margin-top: 8px; font-size: 16.5px; color: #cbd4db; }
-
-/* ---------- 试玩版内容与现状 ---------- */
-.ledger { background: radial-gradient(110% 80% at 10% 0%, #142130 0%, var(--night) 62%); }
-.ledger-grid { margin-top: clamp(30px, 4vw, 54px); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(28px, 4vw, 64px); align-items: start; }
-.card { background: rgba(17, 26, 36, .72); border: 1px solid var(--line); padding: clamp(20px, 2.6vw, 32px); }
-.card h3 { font-size: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--gold); }
-.spec { margin: 0; }
-.spec > div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 6px 20px; padding: 13px 0; border-bottom: 1px solid var(--line); }
-.spec > div:last-child { border-bottom: 0; padding-bottom: 0; }
-.spec dt { color: var(--ash); font-size: 15.5px; }
-.spec dd { margin: 0; font-size: 16.5px; }
-.stack { display: grid; gap: 22px; }
-.card ul { margin: 14px 0 0; padding: 0 0 0 1.1em; display: grid; gap: 9px; font-size: 16.5px; }
-.card li::marker { color: var(--gold); }
-.card.todo li::marker { color: var(--ash); }
 
 /* ---------- 结尾：整屏画面与试玩入口 ---------- */
 .finale { position: relative; isolation: isolate; overflow: hidden; background: var(--void); text-align: center; padding-block: clamp(110px, 17vw, 230px); }
@@ -222,14 +202,10 @@ footer .wrap { display: grid; gap: 6px; }
   .seal[aria-selected="true"] { border-bottom-color: var(--gold); background: rgba(232, 197, 111, .12); }
   .seal .name small { display: none; }
   .sect-info { justify-self: stretch; max-width: none; }
-  .trial-grid, .ledger-grid { grid-template-columns: minmax(0, 1fr); }
+  .trial-grid { grid-template-columns: minmax(0, 1fr); }
   .tally { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tally li:nth-child(3) { border-left: 0; }
   .tally li:nth-child(n+3) { border-top: 1px solid var(--line); }
-  .notes { grid-template-columns: minmax(0, 1fr); }
-  .notes > div + div { padding-left: 0; border-left: 0; }
-  .notes > div { padding: 20px 0 0; }
-  .spec > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .film figure { flex-basis: 88vw; }
   .film img { aspect-ratio: 16 / 9; }
   .frame::before, .frame::after { display: none; }
