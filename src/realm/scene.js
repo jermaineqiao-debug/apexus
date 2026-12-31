@@ -294,13 +294,14 @@ function makePine(ez, seed, k) {
 /** 花树和枯树：枝形比松树矮而开张。花树把叶片按明暗染成深浅两种粉；枯树不带叶，树皮晒得发白。 */
 function makeTree(ez, kind, seed, k) {
   if (kind === 'pine') return makePine(ez, seed, k);
-  const LEAF = { green: ['0.09, 0.22, 0.06', '0.4, 0.58, 0.2'], autumn: ['0.5, 0.17, 0.05', '0.97, 0.63, 0.16'] }[kind] || ['0.78, 0.3, 0.4', '1.0, 0.8, 0.86'];   // 花树粉，常绿，秋叶
+  const LEAF = { green: ['0.03, 0.08, 0.018', '0.12, 0.25, 0.055'], autumn: ['0.3, 0.07, 0.012', '0.75, 0.33, 0.04'] }[kind] || ['0.6, 0.2, 0.3', '0.92, 0.6, 0.7'];   // 花树粉，常绿，秋叶（线性色；在真显卡上对过）
   const t = new ez.Tree(); try { t.loadPreset('Ash Medium'); } catch (e) {} const o = t.options, dead = kind === 'dead'; o.seed = seed; o.type = 'deciduous';
   Object.assign(o.branch, { levels: 3, children: { 0: dead ? 4 : 6, 1: dead ? 3 : 4, 2: 3 }, angle: { 1: 58, 2: 48, 3: 40 }, start: { 1: 0.38, 2: 0.3, 3: 0.2 }, length: { 0: 4.6 * k, 1: 4.4 * k, 2: 2.6 * k, 3: 1.1 * k }, radius: { 0: 0.36 * k, 1: 0.6, 2: 0.62, 3: 0.6 }, taper: { 0: 0.6, 1: 0.7, 2: 0.7, 3: 0.7 }, gnarliness: { 0: dead ? 0.42 : 0.28, 1: 0.3, 2: 0.25, 3: 0.12 }, twist: { 0: 0.3, 1: 0.1, 2: 0, 3: 0 }, sections: { 0: 10, 1: 8, 2: 6, 3: 5 }, segments: { 0: 10, 1: 7, 2: 5, 3: 4 } });
   o.branch.force = { direction: { x: 0, y: 1, z: 0 }, strength: 0.012 }; Object.assign(o.leaves, { type: 'ash', count: dead ? 1 : 14, size: 1.05 * k, sizeVariance: 0.5, angle: 40, start: 0.15 }); o.bark.type = 'oak';
   t.generate(); t.traverse(m => { if (!m.isMesh) return; const old = m.material, leaf = m === t.leavesMesh || old.alphaTest > 0 || old.transparent; if (leaf && dead) { m.visible = false; return; }
     m.material = new THREE.MeshStandardMaterial({ map: old.map, normalMap: old.normalMap || null, aoMap: old.aoMap || null, roughnessMap: old.roughnessMap || null, roughness: leaf ? 0.8 : 1, metalness: 0, side: leaf ? THREE.DoubleSide : THREE.FrontSide, alphaTest: leaf ? 0.5 : 0, color: leaf ? 0xffffff : dead ? 0xcdbb9e : 0x9a8f86 });
-    if (leaf) MECH.leaf.push(m.material); if (leaf) m.material.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\nfloat bl = dot(diffuseColor.rgb, vec3(0.2, 0.7, 0.1)); diffuseColor.rgb = mix(vec3(' + LEAF[0] + '), vec3(' + LEAF[1] + '), smoothstep(0.03, 0.3, bl));'); }; else snowTop(m.material, 0.5, 0.86, 0.44, 1.7);
+    if (leaf) MECH.leaf.push(m.material); if (leaf) m.material.customProgramCacheKey = () => 'leaf-' + kind;   /* 几种树的染色函数源码相同，不给各自的键就会共用头一个编译出来的着色器，颜色全一样 */
+    if (leaf) m.material.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\nfloat bl = dot(diffuseColor.rgb, vec3(0.2, 0.7, 0.1)); diffuseColor.rgb = mix(vec3(' + LEAF[0] + '), vec3(' + LEAF[1] + '), smoothstep(0.03, 0.3, bl));'); }; else snowTop(m.material, 0.5, 0.86, 0.44, 1.7);
     m.castShadow = m.receiveShadow = true; }); return t;
 }
 const TREES = {};

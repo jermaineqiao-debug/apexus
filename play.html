@@ -82,7 +82,7 @@
     const { api, ready } = await import('./src/realm/scene.js'); await ready; const { COURSES } = await import('./src/game/courses.js');
     api.noTourKey = true; api.locked = true; api.setQuality(1); api.hud(false);
     const TOUR = [['phys-em', [-12, 2, 22], [-17, 15, -32], 60], ['linalg', [20, 2, 6], [-2, 12, -33], 56], ['chem', [12, 2, 12], [0, 10, -33], 56], ['bio', [-12, 2, 17], [0, 18, -36], 62], ['calc-ab', [-9, 2, 16], [0, 9, -31], 56], ['csa', [14, 2, 13], [0, 11, -33], 56],
-      ['phys-mech', [-15, 2, 12], [0, 10, -34], 56], ['calc3', [-10, 1.8, 11], [0, 13, -34], 58], ['econ', [-13, 2, 13], [0, 10, -33], 56], ['diffeq', [13, 2, 15], [0, 13, -33], 56], ['precalc', [-14, 2, 14], [0, 11, -33], 56], ['calc-bc', [12, 2, 14], [0, 10, -33], 56]];
+      ['phys-mech', [-15, 2, 12], [0, 10, -34], 56], ['calc3', [-10, 1.8, 11], [0, 13, -34], 58], ['econ', [-13, 2, 13], [0, 10, -33], 56], ['diffeq', [19, 2, 7], [0, 13, -33], 56], ['precalc', [-14, 2, 14], [0, 11, -33], 56], ['calc-bc', [12, 2, 14], [0, 10, -33], 56]];
     const view = document.getElementById('view'), on = Array(9).fill(true), DWELL = 15; view.style.transition = 'opacity .8s ease';
     const tell = (what, more) => { try { parent.postMessage(Object.assign({ apexus: what }, more || {}), location.origin); } catch (e) {} };
     let idx = 0, T = 0, cam = null, swapping = false;
