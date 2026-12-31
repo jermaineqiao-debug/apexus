@@ -13,6 +13,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { makeArch } from './arch.js';
 
 THREE.Cache.enabled = true;
 const QS = new URLSearchParams(location.search), LOW = QS.get('q') === 'low' || matchMedia('(pointer: coarse)').matches, RES = window.__res || (LOW ? '1k' : '2k');
@@ -25,7 +26,8 @@ const MAXA = renderer.capabilities.getMaxAnisotropy(), texLoader = new THREE.Tex
 const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.1, 8000);
 const TAU = Math.PI * 2, clamp01 = v => Math.min(1, Math.max(0, v)), ss = (a, b, x) => { const t = clamp01((x - a) / (b - a)); return t * t * (3 - 2 * t); }, mix = (a, b, t) => a + (b - a) * t;
 
-function tex(url, srgb, rep) { let done; pending.push(new Promise(r => { done = r; })); const t = texLoader.load(url, () => done(), undefined, () => { console.warn('贴图未载入', url); done(); }); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = MAXA; if (srgb) t.colorSpace = THREE.SRGBColorSpace; if (rep) t.repeat.set(rep, rep); return t; }
+const TCACHE = new Map();
+function tex(url, srgb, rep) { const ck = srgb ? null : url + '|' + (rep || 1); if (ck && TCACHE.has(ck)) return TCACHE.get(ck); let done; pending.push(new Promise(r => { done = r; })); const t = texLoader.load(url, () => done(), undefined, () => { console.warn('贴图未载入', url); done(); }); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = MAXA; if (srgb) t.colorSpace = THREE.SRGBColorSpace; if (rep) t.repeat.set(rep, rep); if (ck) TCACHE.set(ck, t); return t; }
 /** 一套实拍材质：颜色、法线、AO 与粗糙度。size 是一张贴图在世界里铺多少米（几何体的 UV 以米为单位）。 */
 function ph(slug, o = {}) {
   const res = o.res || RES, b = PH + 'Textures/jpg/' + res + '/' + slug + '/' + slug + '_', rep = 1 / (o.size || 1);
@@ -100,6 +102,8 @@ function grayTex(S, f) { const c = document.createElement('canvas'); c.width = c
 function retone(m, gain, sat, tint) { const t = m.map; let done = false; const go = () => { if (done) return; const im = t.image; if (!im || !im.width) return; done = true; clearInterval(iv); const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0); const d = x.getImageData(0, 0, c.width, c.height), a = d.data, T = tint || [1, 1, 1]; for (let i = 0; i < a.length; i += 4) { const l = a[i] * 0.3 + a[i + 1] * 0.59 + a[i + 2] * 0.11; a[i] = Math.min(255, (l + (a[i] - l) * sat) * gain * T[0]); a[i + 1] = Math.min(255, (l + (a[i + 1] - l) * sat) * gain * T[1]); a[i + 2] = Math.min(255, (l + (a[i + 2] - l) * sat) * gain * T[2]); } x.putImageData(d, 0, 0); t.image = c; t.needsUpdate = true; }, iv = setInterval(go, 150); state.updates.push(go); return m; }   // 定时器之外，每帧也试一次：页面在后台时定时器会被拖慢
 /** 朝上的面落雪：按世界坐标的噪声成片出现，不是整面刷白。lo/hi 是朝上的程度，cut 越小雪越多，freq 是雪斑的疏密。 */
 const SNOW = { k: { value: 1 }, c: { value: new THREE.Color(0.9, 0.925, 0.96) } }, DRIFT = [], ROOFSNOW = [], HALLS = {};
+// 各文明的建筑：CN 是中式的栏杆（换成别的文明时隐藏），ARCHS 是建好的别种建筑，TAGV 给挡人的东西查“它现在在不在”，GLOWS 是随进度亮起来的窗
+const CN = new THREE.Group(), ARCHS = {}, TAGV = { hall: CN }, GLOWS = [];
 // 机关的状态：done 九座碑各自亮没亮，p 亮了几成，fin 九座全亮后的收尾（0 到 1），其余是各宗门机关要用到的把手
 const MECH = { done: [], p: 0, fin: 0, sect: 'jiange', fog: 1, expo: 1, bg: 1, snow0: 1, driftOp0: 1, seaBase: -96, snap: 0, leaf: [], herbs: [], gears: [], tips: [], lamps: [], bolts: [], cityWin: null, swords: null };
 function snowTop(m, lo = 0.55, hi = 0.8, cut = 0.45, freq = 0.8) {
@@ -182,7 +186,7 @@ function buildCourt(world) {
   const sg = new THREE.PlaneGeometry(H * 2, H * 2); sg.rotateX(-Math.PI / 2); const sm = M.snow.clone(); sm.transparent = true; sm.depthWrite = false; sm.polygonOffset = true; sm.polygonOffsetFactor = -2;
   sm.alphaMap = grayTex(1024, (u, v) => { const x = (u - 0.5) * 2, z = (v - 0.5) * 2, edge = Math.max(Math.abs(x), Math.abs(z)), n = fbm(u * 9 + 3, v * 9 + 7, 5), fine = fbm(u * 60, v * 60, 3); const k = n * 0.85 + fine * 0.3, e = ss(0.86, 0.99, edge); return ss(0.6 - e * 0.5, 0.66 - e * 0.5, k); });
   const sn = mesh(sg, sm, { cast: false }); sn.position.y = 0.012; sn.renderOrder = 1; sm.map = M.snow.map.clone(); sm.map.repeat.set(H * 2 / 2.6, H * 2 / 2.6); sm.normalMap = M.snow.normalMap.clone(); sm.normalMap.repeat.copy(sm.map.repeat); sm.aoMap = sm.roughnessMap = null; world.add(sn); DRIFT.push(sn);
-  const rail = (x, z, ry, len, seed) => { const r = buildRail(len, seed); r.position.set(x, 0, z); r.rotation.y = ry; world.add(r); };
+  world.add(CN); const rail = (x, z, ry, len, seed) => { const r = buildRail(len, seed); r.position.set(x, 0, z); r.rotation.y = ry; CN.add(r); };
   rail(-H + 0.15, H - 0.15, 0, H - 4.15, 11); rail(4, H - 0.15, 0, H - 4.15, 23); rail(H - 0.15, H - 0.15, Math.PI / 2, H * 2 - 0.3, 37); rail(-H + 0.15, -H + 0.15, -Math.PI / 2, H * 2 - 0.3, 51);
   const steps = []; for (let i = 0; i < 12; i++) steps.push(P(box(8, 0.17, 0.36), 0, -0.085 - i * 0.17, H + 0.18 + i * 0.36)); world.add(mesh(boxUV(merge(steps)), M.block));
   // 扫到一边的雪堆
@@ -221,7 +225,7 @@ function buildHall(world, G = world, o = {}) {
     const S = [P(box(47, TY, 20), 0, TY / 2, Z0 - 1)]; for (let i = 0; i < 9; i++) S.push(P(box(10, TY / 9, 0.38), 0, TY - (i + 0.5) * TY / 9, FZ + 0.19 + i * 0.38)); for (const s of [-1, 1]) S.push(P(box(0.7, 0.4, 3.9), s * 5.35, TY / 2 + 0.05, FZ + 1.72, Math.atan2(TY, 3.42)));
     world.add(mesh(boxUV(merge(S)), M.block));
     const top = new THREE.PlaneGeometry(47, 20); top.rotateX(-Math.PI / 2); uvMul(top, 47, 20); const tp = mesh(top, M.paving, { cast: false }); tp.position.set(0, TY + 0.004, Z0 - 1); world.add(tp);
-    let seed = 61; for (const [x0, len] of [[-23.3, 17.9], [5.4, 17.9]]) { const r = buildRail(len, seed += 9); r.position.set(x0, TY, FZ - 0.25); world.add(r); }
+    let seed = 61; for (const [x0, len] of [[-23.3, 17.9], [5.4, 17.9]]) { const r = buildRail(len, seed += 9); r.position.set(x0, TY, FZ - 0.25); CN.add(r); }
   }
   // 柱、柱础、墙
   const C = [], B = [], W = []; for (let i = 0; i < 8; i++) for (const z of [FZ - 2.5, FZ - 6.2]) { const x = -17.5 + i * 5; C.push(P(uvMul(cyl(0.3, 0.33, 6.1, 24), 2, 6), x, TY + 3.05, z)); B.push(P(lathe([[0.5, 0], [0.52, 0.08], [0.44, 0.2], [0.36, 0.22]], 24), x, TY, z)); }
@@ -290,12 +294,13 @@ function makePine(ez, seed, k) {
 /** 花树和枯树：枝形比松树矮而开张。花树把叶片按明暗染成深浅两种粉；枯树不带叶，树皮晒得发白。 */
 function makeTree(ez, kind, seed, k) {
   if (kind === 'pine') return makePine(ez, seed, k);
+  const LEAF = { green: ['0.09, 0.22, 0.06', '0.4, 0.58, 0.2'], autumn: ['0.5, 0.17, 0.05', '0.97, 0.63, 0.16'] }[kind] || ['0.78, 0.3, 0.4', '1.0, 0.8, 0.86'];   // 花树粉，常绿，秋叶
   const t = new ez.Tree(); try { t.loadPreset('Ash Medium'); } catch (e) {} const o = t.options, dead = kind === 'dead'; o.seed = seed; o.type = 'deciduous';
   Object.assign(o.branch, { levels: 3, children: { 0: dead ? 4 : 6, 1: dead ? 3 : 4, 2: 3 }, angle: { 1: 58, 2: 48, 3: 40 }, start: { 1: 0.38, 2: 0.3, 3: 0.2 }, length: { 0: 4.6 * k, 1: 4.4 * k, 2: 2.6 * k, 3: 1.1 * k }, radius: { 0: 0.36 * k, 1: 0.6, 2: 0.62, 3: 0.6 }, taper: { 0: 0.6, 1: 0.7, 2: 0.7, 3: 0.7 }, gnarliness: { 0: dead ? 0.42 : 0.28, 1: 0.3, 2: 0.25, 3: 0.12 }, twist: { 0: 0.3, 1: 0.1, 2: 0, 3: 0 }, sections: { 0: 10, 1: 8, 2: 6, 3: 5 }, segments: { 0: 10, 1: 7, 2: 5, 3: 4 } });
   o.branch.force = { direction: { x: 0, y: 1, z: 0 }, strength: 0.012 }; Object.assign(o.leaves, { type: 'ash', count: dead ? 1 : 14, size: 1.05 * k, sizeVariance: 0.5, angle: 40, start: 0.15 }); o.bark.type = 'oak';
   t.generate(); t.traverse(m => { if (!m.isMesh) return; const old = m.material, leaf = m === t.leavesMesh || old.alphaTest > 0 || old.transparent; if (leaf && dead) { m.visible = false; return; }
     m.material = new THREE.MeshStandardMaterial({ map: old.map, normalMap: old.normalMap || null, aoMap: old.aoMap || null, roughnessMap: old.roughnessMap || null, roughness: leaf ? 0.8 : 1, metalness: 0, side: leaf ? THREE.DoubleSide : THREE.FrontSide, alphaTest: leaf ? 0.5 : 0, color: leaf ? 0xffffff : dead ? 0xcdbb9e : 0x9a8f86 });
-    if (leaf) MECH.leaf.push(m.material); if (leaf) m.material.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\nfloat bl = dot(diffuseColor.rgb, vec3(0.2, 0.7, 0.1)); diffuseColor.rgb = mix(vec3(0.78, 0.3, 0.4), vec3(1.0, 0.8, 0.86), smoothstep(0.03, 0.3, bl));'); }; else snowTop(m.material, 0.5, 0.86, 0.44, 1.7);
+    if (leaf) MECH.leaf.push(m.material); if (leaf) m.material.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\nfloat bl = dot(diffuseColor.rgb, vec3(0.2, 0.7, 0.1)); diffuseColor.rgb = mix(vec3(' + LEAF[0] + '), vec3(' + LEAF[1] + '), smoothstep(0.03, 0.3, bl));'); }; else snowTop(m.material, 0.5, 0.86, 0.44, 1.7);
     m.castShadow = m.receiveShadow = true; }); return t;
 }
 const TREES = {};
@@ -391,7 +396,7 @@ function buildSteles(world) {
   /** 右侧开面板时把画面往左让一让；传 0 复位。 */
   api.viewShift = px => { if (px > 0 && innerWidth > 900) camera.setViewOffset(innerWidth, innerHeight, px / 2, 0, innerWidth, innerHeight); else camera.clearViewOffset(); };
   /** 殿里的灯火：k 从 0 到 1。 */
-  api.setHallGlow = k => { M.paper.emissive.setRGB(0.23 + 0.55 * k, 0.17 + 0.33 * k, 0.08 + 0.1 * k); M.paper.emissiveIntensity = 0.5 + 2.4 * k; };
+  api.setHallGlow = k => { M.paper.emissive.setRGB(0.23 + 0.55 * k, 0.17 + 0.33 * k, 0.08 + 0.1 * k); M.paper.emissiveIntensity = 0.5 + 2.4 * k; api.glow = k; for (const f of GLOWS) f(k); };
   state.updates.push((dt, t) => {
     for (const s of api.steles) { s.cur += (s.target - s.cur) * Math.min(1, dt * 2.2); s.mat.emissiveIntensity = s.cur * (2.8 + Math.sin(t * 2.1 + s.i) * 0.5); }
     const g = walk.goal; if (g && walk.on && !api.tour) { const a = Math.min(1, dt * 4.5); walk.x += (g.x - walk.x) * a; walk.z += (g.z - walk.z) * a; const dy = Math.atan2(Math.sin(g.yaw - walk.yaw), Math.cos(g.yaw - walk.yaw)); walk.yaw += dy * a; walk.pitch += (g.pitch - walk.pitch) * a; }
@@ -410,7 +415,7 @@ const REALMS = {
   isle:   { snow: 0.3, snowC: [0.1, 0.16, 0.06], drift: null, driftOp: 1, roofSnow: false, part: 'none', rock: [0.95, 0.88, 0.8], msat: 0.7, cover: [0.3, 0.5, 0.2], coverK: 0.2, cloud: null, sea: -96, fog: [0.95, 1.02, 1.08, 1.05], sun: [1, 0.97, 0.9, 1], bg: 1, env: 0.9, tint: [1.02, 1, 0.97], tree: 'pine', extras: [] },
   valley: { snow: 0.65, snowC: [0.1, 0.17, 0.06], drift: [0.3, 0.46, 0.17], driftOp: 0.8, roofSnow: false, part: 'fluff', rock: [0.86, 0.84, 0.76], msat: 0.7, cover: [0.24, 0.42, 0.16], coverK: 0.26, cloud: [1, 1, 1, 0.8, 14], sea: null, fog: [0.96, 1.04, 0.98, 1.15], sun: [1, 0.98, 0.9, 1], bg: 1, env: 0.9, tint: [0.98, 1.02, 0.96], tree: 'blossom', extras: ['racks'] },
   city:   { snow: 0, snowC: [0.3, 0.3, 0.3], drift: null, driftOp: 1, roofSnow: false, part: 'none', rock: [0.55, 0.58, 0.66], msat: 0.3, cover: [0.5, 0.54, 0.6], coverK: -1, cloud: [0.6, 0.64, 0.72, 0.9, 8], sea: null, fog: [0.5, 0.55, 0.68, 6.5], sun: [0.82, 0.88, 1, 0.62], bg: 0.5, env: 0.55, tint: [0.9, 0.96, 1.08], tree: 'none', extras: ['city'] },
-}, PARTS = { snow: [1, 1, 0.075, [1, 1, 1], 0.85], fluff: [0.22, 1.3, 0.1, [1, 0.98, 0.9], 0.8], sand: [0.2, 9, 0.05, [0.8, 0.62, 0.4], 0.55], ember: [-0.4, 0.35, 0.07, [3.2, 1.5, 0.5], 0.9] };
+}, PARTS = { snow: [1, 1, 0.075, [1, 1, 1], 0.85], fluff: [0.22, 1.3, 0.1, [1, 0.98, 0.9], 0.8], sand: [0.2, 9, 0.05, [0.8, 0.62, 0.4], 0.55], ember: [-0.4, 0.35, 0.07, [3.2, 1.5, 0.5], 0.9], petal: [0.3, 1.5, 0.095, [1.0, 0.74, 0.82], 0.92], leaf: [0.34, 1.4, 0.1, [0.95, 0.56, 0.2], 0.9], rain: [6.5, 2.4, 0.045, [0.72, 0.8, 0.95], 0.5] };
 function initTheme(world) {
   const plinth = () => mesh(boxUV(merge([P(box(2.2, 0.3, 2.2), 0, 0.15, 0), P(box(1.8, 0.3, 1.8), 0, 0.45, 0)])), M.block);
   const steel = new THREE.MeshStandardMaterial({ color: 0xc4cad3, metalness: 1, roughness: 0.34 }), glow = (r, g, b, k) => new THREE.MeshStandardMaterial({ color: 0x111111, emissive: new THREE.Color(r, g, b), emissiveIntensity: k, roughness: 0.6 }), spin = [];
@@ -543,6 +548,20 @@ function initTheme(world) {
   const ENT = { k: 0, target: 0, fogD: 0.00028, sat: grade.uniforms.uSat.value }; api.ent = ENT;
   api.setEntropy = (k, instant) => { ENT.target = clampN(+k || 0, 0, 1); if (instant) ENT.k = ENT.target; };
   state.updates.push(dt => { ENT.k += (ENT.target - ENT.k) * Math.min(1, dt * 0.6); const k = ENT.k; state.flow = 1 - 0.85 * k; scene.fog.density = ENT.fogD * (1 + 0.6 * k) * MECH.fog; grade.uniforms.uSat.value = ENT.sat * (1 - 0.1 * k); });
+  /** 换建筑：name 是 arch.js 里的名字（gothic、tenshu……），不给就是中式殿堂。用到时才建；建不出来就退回中式殿堂。 */
+  const ARCH = makeArch({ THREE, M, mesh, box, cyl, lathe, merge, P, boxUV, uvMul, canvasTex, ph, retone, grayTex, snowTop, ih, fbm, state, MECH, OBST, GLOWS, TAU,
+    fence: (g, fn) => { let sd = 5; for (const [x, y, z, ry, len] of [[-30.15, 0, 30.15, 0, 26.15], [4, 0, 30.15, 0, 26.15], [30.15, 0, 30.15, Math.PI / 2, 60.3], [-30.15, 0, -30.15, -Math.PI / 2, 60.3], [-23.3, 1.5, -22.25, 0, 17.9], [5.4, 1.5, -22.25, 0, 17.9]]) { const r = fn(len, sd += 7); r.position.set(x, y, z); r.rotation.y = ry; g.add(r); } } });
+  const dropArch = k => { const a = ARCHS[k]; if (!a) return; delete ARCHS[k]; delete TAGV[k]; world.remove(a.g);
+    for (const [arr, mine] of [[GLOWS, a.glows], [state.updates, a.upd], [OBST, a.obst]]) for (const f of mine) { const i = arr.indexOf(f); if (i >= 0) arr.splice(i, 1); }
+    const core = new Set(Object.values(M)), shared = new Set(TCACHE.values()), seen = new Set();
+    a.g.traverse(o => { if (o.geometry) o.geometry.dispose(); for (const m of [].concat(o.material || [])) { if (core.has(m) || seen.has(m)) continue; seen.add(m); for (const key of ['map', 'emissiveMap', 'normalMap', 'aoMap', 'roughnessMap', 'alphaMap']) { const t = m[key]; if (t && !shared.has(t)) t.dispose(); } m.dispose(); } }); };
+  api.setArch = name => {
+    for (const k of Object.keys(ARCHS)) if (k !== name) dropArch(k);   // 同一时间只留一座，内存不随走过的地方越积越多
+    if (name && !ARCHS[name] && ARCH[name]) { const g0 = GLOWS.length, u0 = state.updates.length, o0 = OBST.length;
+      try { const g = ARCH[name](); world.add(g); ARCHS[name] = { g, glows: GLOWS.slice(g0), upd: state.updates.slice(u0), obst: OBST.slice(o0) }; TAGV[name] = g; if (api.glow != null) for (const f of ARCHS[name].glows) f(api.glow); }
+      catch (e) { GLOWS.length = g0; state.updates.length = u0; OBST.length = o0; api.info.archErr = name + ': ' + String(e && e.stack || e).slice(0, 500); console.warn('建筑没建成，退回中式殿堂', e); } }
+    api.arch = ARCHS[name] ? name : null; CN.visible = !api.arch; if (!api.arch && !HALLS[api.tiers || 1]) hallTiers(world, api.tiers || 1); for (const k in HALLS) HALLS[k].visible = !api.arch && +k === (api.tiers || 1);
+  };
   api.setTiers = n => { n = clampN(n | 0 || 1, 1, 3); if (!HALLS[n]) hallTiers(world, n); for (const k in HALLS) HALLS[k].visible = +k === n; api.tiers = n; };
   /** 换天地：name 是 REALMS 里的名字，ov 是这门课自己要改的几项。 */
   api.setRealm = (name, ov) => {
@@ -559,12 +578,13 @@ function initTheme(world) {
     const p = PARTS[r.part]; if (api.flakes) { api.flakes.visible = !!p; if (p) { PART.vy = p[0]; PART.vx = p[1]; api.flakes.material.size = p[2]; api.flakes.material.color.setRGB(p[3][0], p[3][1], p[3][2]); api.flakes.material.opacity = p[4]; } }
     api.treeKind = r.tree; if (api.setTrees) api.setTrees(r.tree);
     const want = api.far ? r.extras.concat(r.sea != null ? ['sea'] : []) : []; for (const k of want) if (!EXTRA[k] && XB[k]) { try { EXTRA[k] = XB[k](); } catch (e) { api.info.extraErr = k + ': ' + String(e && e.stack || e).slice(0, 300); } } for (const k in EXTRA) EXTRA[k].visible = want.includes(k);
+    { const lc = r.lamp || [0xb8170f, 1, 0.16, 0.05]; for (const m of MECH.lamps || []) { m.color.setHex(lc[0]); m.emissive.setRGB(lc[1], lc[2], lc[3]); } }   // 灯串的颜色随地方换：中式是红灯笼，别处可以是铜灯
   };
   api.setProp = name => { if (!PROPS[name] && BUILD[name]) { const g = BUILD[name](); g.position.set(0, 0, 1); world.add(g); PROPS[name] = g; } for (const k in PROPS) PROPS[k].visible = k === name; };
   api.setHallName = name => { M.plaque.map.dispose(); M.plaque.map = plaqueTex(name); M.plaque.needsUpdate = true; };
   /** 换宗门：t = { hall 殿名, prop 陈设, wall 墙色, lacquer 柱色, door 隔扇色, accent 斗拱色, roof 瓦色的倍数, exposure 曝光, realm 天地, tiers 几重檐, env 对这片天地的改动 }，颜色是 0 到 1 的三个数。 */
   api.setTheme = t => {
-    if (t.hall) api.setHallName(t.hall); if (t.prop) api.setProp(t.prop); api.setTiers(t.tiers || 1); api.setRealm(t.realm || 'peak', t.env);
+    if (t.hall) api.setHallName(t.hall); if (t.prop) api.setProp(t.prop); if (t.arch) api.tiers = clampN(t.tiers | 0 || 1, 1, 3); else api.setTiers(t.tiers || 1); api.setArch(t.arch || null); api.setRealm(t.realm || 'peak', t.env);
     if (t.wall) M.redWall.color.setRGB(t.wall[0], t.wall[1], t.wall[2], THREE.SRGBColorSpace); if (t.lacquer) M.lacquer.color.setRGB(t.lacquer[0], t.lacquer[1], t.lacquer[2], THREE.SRGBColorSpace); if (t.accent) M.green.color.setRGB(t.accent[0], t.accent[1], t.accent[2], THREE.SRGBColorSpace); if (t.door) M.lattice.color.setRGB(t.door[0], t.door[1], t.door[2], THREE.SRGBColorSpace);
     if (t.roof) { M.roof.color.setRGB(t.roof[0], t.roof[1], t.roof[2]); M.roofBase.color.setHex(0x8f949b).multiply(M.roof.color); }
     MECH.expo = t.exposure || 1;
@@ -586,13 +606,13 @@ api.renderOnce = (dt = 0.016) => { state.t += dt; state.tw += dt * state.flow; g
 api.look = (p, l, fov) => { api.tour = false; walk.on = false; camera.position.set(...p); camera.lookAt(...l); if (fov) { camera.fov = fov; camera.updateProjectionMatrix(); } };
 // 走动：W A S D 或方向键移动，按住拖动转视角，Shift 快走，T 回到巡游。坪上、踏跺、殿前台基都能走，栏杆、柱子、香炉、松石会挡人
 const walk = { on: false, x: -2, z: 14, yaw: 0, pitch: -0.03, y: 1.65, bob: 0, keys: {}, drag: null }, clampN = (v, a, b) => Math.max(a, Math.min(b, v));
-const OBST = [[0, 1, 1.7], [13, 15, 0.95], [10.6, 13.4, 1.1], [15.8, 13.9, 1.1], [14.6, 17.4, 1.0], [11.4, 16.9, 0.95], [27.6, 27.2, 1.6], [-26.8, 26.4, 1.7], [-22.5, -9.5, 0.8], [-24.6, -11.6, 1.0]]; for (let i = 0; i < 8; i++) for (const z of [-24.5, -28.2]) OBST.push([-17.5 + i * 5, z, 0.62]);
+const OBST = [[0, 1, 1.7], [13, 15, 0.95], [10.6, 13.4, 1.1], [15.8, 13.9, 1.1], [14.6, 17.4, 1.0], [11.4, 16.9, 0.95], [27.6, 27.2, 1.6], [-26.8, 26.4, 1.7], [-22.5, -9.5, 0.8], [-24.6, -11.6, 1.0]]; for (let i = 0; i < 8; i++) for (const z of [-24.5, -28.2]) OBST.push([-17.5 + i * 5, z, 0.62, 'hall']);
 const groundY = (x, z) => z < -22 ? 1.5 : (z < -18.58 && Math.abs(x) < 4.7) ? clamp01((-18.58 - z) / 3.42) * 1.5 : 0;
 function stepTo(px, pz, x, z) {
   x = clampN(x, -29.3, 29.3); z = Math.min(29.3, z);
   if (pz < -22) { x = clampN(x, -22.6, 22.6); z = Math.max(-27.5, z); if (z >= -22 && Math.abs(x) >= 4.7) z = -22.02; }
   else if (z < -18.58) { if (Math.abs(px) < 4.7) x = clampN(x, -4.65, 4.65); else { if (Math.abs(x) < 5.8) x = Math.sign(px) * 5.8; z = Math.max(-21.6, z); } }
-  for (const o of OBST) { if (o[3] && !(EXTRA[o[3]] && EXTRA[o[3]].visible)) continue; const dx = x - o[0], dz = z - o[1], d = Math.hypot(dx, dz); if (d < o[2] && d > 1e-4) { x = o[0] + dx / d * o[2]; z = o[1] + dz / d * o[2]; } }
+  for (const o of OBST) { const tg = o[3] && (EXTRA[o[3]] || TAGV[o[3]]); if (o[3] && !(tg && tg.visible)) continue; const dx = x - o[0], dz = z - o[1], d = Math.hypot(dx, dz); if (d < o[2] && d > 1e-4) { x = o[0] + dx / d * o[2]; z = o[1] + dz / d * o[2]; } }
   return [x, z];
 }
 const hud = document.createElement('div'); hud.style.cssText = 'position:fixed;left:14px;bottom:12px;color:#fff;font:13px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;text-shadow:0 1px 3px rgba(0,0,0,.85);opacity:.9;pointer-events:none;white-space:pre'; document.body.appendChild(hud); if (window.__bench || window.__embed) hud.style.display = 'none';

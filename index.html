@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Apexus</title>
-<meta name="claude:search" content="Apexus is the home page of a browser 3D educational role-playing game. A dark, cinematic page: a full-screen scene from the game behind a gold title, a showcase of six sects that each guard a law of nature, how a trial works, a strip of scenes, the state of the prototype, and a button to play the demo. In English and Chinese. Also called 阿佩克斯, a calculus RPG or a STEM wuxia game.">
-<meta name="description" content="Apexus is a 3D role-playing game that runs in the browser. The laws of nature are schools of magic, and every trial is a real AP or first-year college problem. Twelve courses, playable in English and Chinese.">
+<meta name="claude:search" content="Apexus is the home page of a browser 3D educational role-playing game. A dark, cinematic page: a full-screen scene from the game behind a gold title, a showcase of twelve places, each built by a different civilisation (Chinese sword pavilion, Gothic spires, Japanese keep, Greek temple, Egyptian pylons, Maya pyramid and more) around a law of nature, how a trial works, a strip of close-up scenes, and a button to play the demo. In English and Chinese. Also called 阿佩克斯, a calculus RPG or a STEM fantasy game.">
+<meta name="description" content="Apexus is a 3D role-playing game that runs in the browser. The laws of nature are magic, and twelve civilisations each built a sanctuary around them. Every trial is a real AP or first-year college problem. Twelve courses, playable in English and Chinese.">
 <meta name="theme-color" content="#0a1017">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2730%27 fill=%27%23a3301f%27/%3E%3Ctext x=%2732%27 y=%2745%27 font-size=%2738%27 text-anchor=%27middle%27 fill=%27%23fff%27 font-family=%27Georgia,serif%27%3EA%3C/text%3E%3C/svg%3E">
 <link rel="preload" as="image" href="site/img/hero.jpg">
@@ -37,7 +37,7 @@
     <a class="mark" href="#top" aria-label="Apexus"><svg viewBox="0 0 4913 800" aria-hidden="true"><use href="#wm-latin"/></svg></a>
     <nav aria-label="Sections">
       <a href="#concept"><span class="en">World</span><span class="zh">世界</span></a>
-      <a href="#sects"><span class="en">Sects</span><span class="zh">宗门</span></a>
+      <a href="#sects"><span class="en">Places</span><span class="zh">十二处</span></a>
       <a href="#systems"><span class="en">Trials</span><span class="zh">试炼</span></a>
       <a href="#art"><span class="en">Scenes</span><span class="zh">画面</span></a>
     </nav>
@@ -47,7 +47,7 @@
 </header>
 
 <section class="hero" id="top">
-  <img class="still" src="site/img/hero.jpg" width="1920" height="1080" alt="">
+  <div class="stills" aria-hidden="true"><img id="hero-a" class="on" src="site/img/hero.jpg" width="1600" height="900" alt=""><img id="hero-b" src="" alt=""></div>
   <iframe id="live" title="" tabindex="-1" aria-hidden="true"></iframe>
   <canvas id="snow" aria-hidden="true"></canvas>
   <div class="wrap hero-in">
@@ -56,8 +56,8 @@
       <svg class="wm wm-latin" viewBox="0 0 4913 800" aria-hidden="true"><use href="#wm-latin"/></svg>
       <svg class="wm wm-cjk" viewBox="0 0 4360 1040" aria-hidden="true"><use href="#wm-cjk"/></svg>
     </h1>
-    <p class="lede en">The laws of nature are schools of magic. Every trial is a real AP or first-year college problem, and the world changes when you solve it.</p>
-    <p class="lede zh">自然法则是各宗门的功法。每一道试炼都是真实的 AP 或大一课程题目，解开它，天地随之而变。</p>
+    <p class="lede en">The laws of nature are magic, and every civilisation in this world found them in its own way. Each trial is a real AP or first-year college problem. Solve it and the world changes.</p>
+    <p class="lede zh">自然法则就是魔法，这个世界的每一种文明都各自找到了它。每一道试炼都是真实的 AP 或大一课程题目，解开它，天地随之而变。</p>
     <div class="acts">
       <a class="btn" href="play.html?res=1k"><span class="en">Play the demo</span><span class="zh">开始试玩</span></a>
       <a class="btn line" href="#concept"><span class="en">Enter the world</span><span class="zh">走进这个世界</span></a>
@@ -67,6 +67,7 @@
   </div>
   <div class="wrap hero-foot">
     <a class="cue" href="#concept"><span class="en">Scroll</span><span class="zh">向下</span></a>
+    <div class="where" id="where"><span class="en">Stormspire · AP Physics C: Electricity and Magnetism</span><span class="zh">雷音尖塔 · AP Physics C 电磁</span></div>
     <div class="livebox" id="livebox">
       <span class="dot" aria-hidden="true"></span>
       <span id="live-note"><span class="en">The background is the game, running live in your browser</span><span class="zh">背景就是游戏本身，正在你的浏览器里实时运行</span></span>
@@ -80,48 +81,59 @@
 <section class="band creed" id="concept" data-glyph="道">
   <div class="wrap">
     <div class="kicker"><span class="en">The world</span><span class="zh">世界</span></div>
-    <h2 class="en">Learn the law, and the world answers</h2>
-    <h2 class="zh">学会一条法则，世界就回应你</h2>
+    <h2 class="en">One set of laws, found twelve times over</h2>
+    <h2 class="zh">同一套法则，十二次被人找到</h2>
     <div class="prose">
-      <p class="en">Six sects each guard one law of nature. The Entropy Order wants a world that stops changing, and its envoys are sealing those laws away one array at a time.</p>
-        <p class="en">You break an array by solving the mathematics, physics, chemistry, biology, code or economics that holds it together. Then swords rise, lightning masts light, and a furnace turns white.</p>
-        <p class="zh">六个宗门各守一条自然法则。熵蚀教团想要一个不再变化的世界，它的使者正用一座座法阵把这些法则封起来。</p>
-        <p class="zh">要破阵，就得真的解出撑着这座阵的数学、物理、化学、生物、程序或经济学。阵一破，剑升起来，引雷柱亮起来，炉火由红转白。</p>
+      <p class="en">Six laws of nature run through this world: Number, Force, Matter, Life, Logic and Trend. Every civilisation reached them by its own road and built a sanctuary around what it found. In every one of them stand the same nine steles, older than any of the builders.</p>
+        <p class="en">The Entropy Order wants a world that stops changing, and its envoys are sealing the laws away one array at a time. You break an array by solving the mathematics, physics, chemistry, biology, code or economics that holds it together. Then swords rise over a castle keep, lightning rods charge on twin spires, and a winged sun lights above a temple gate.</p>
+        <p class="zh">这个世界有六条自然法则：数、力、质、生、理、势。每一种文明都走了自己的路来到它们面前，并围着自己找到的那一条建起了殿堂。每一处殿堂前都立着同样的九座碑，它们比所有建殿的人都古老。</p>
+        <p class="zh">熵蚀教团想要一个不再变化的世界，它的使者正用一座座法阵把这些法则封起来。要破阵，就得真的解出撑着这座阵的数学、物理、化学、生物、程序或经济学。阵一破，天守上空的剑升起来，双塔尖上的引雷针蓄满电，神庙门楣上的翼日亮起来。</p>
       </div>
   </div>
 </section>
 
 <section class="sects" id="sects">
-  <div class="sects-bg" aria-hidden="true"><img id="sbg-a" class="on" src="site/img/jiange.jpg" alt="" loading="lazy"><img id="sbg-b" src="" alt=""></div>
+  <div class="sects-bg" aria-hidden="true"><img id="sbg-a" class="on" src="site/img/p-precalc.jpg" alt="" loading="lazy"><img id="sbg-b" src="" alt=""></div>
   <div class="wrap sects-in">
     <div class="sects-head">
-      <div class="kicker"><span class="en">Six laws, six sects</span><span class="zh">六条法则，六个宗门</span></div>
-      <h2 class="en">Choose a law</h2>
-      <h2 class="zh">选一条法则</h2>
-    </div>
-    <div class="seals" role="tablist" aria-label="Sects" aria-orientation="vertical" id="seals">
-      <button class="seal" role="tab" type="button" aria-selected="true" data-i="0"><span class="glyph">数</span><span class="name"><b><span class="en">Number</span><span class="zh">数 · 剑阁</span></b><small><span class="en">Infinite Sword Pavilion</span><span class="zh">无限剑阁</span></small></span></button>
-      <button class="seal" role="tab" type="button" aria-selected="false" data-i="1"><span class="glyph">力</span><span class="name"><b><span class="en">Force</span><span class="zh">力 · 雷音堡</span></b><small><span class="en">Thunderforge Citadel</span><span class="zh">天工雷音堡</span></small></span></button>
-      <button class="seal" role="tab" type="button" aria-selected="false" data-i="2"><span class="glyph">质</span><span class="name"><b><span class="en">Matter</span><span class="zh">质 · 丹鼎门</span></b><small><span class="en">Elemental Cauldron Sect</span><span class="zh">元素丹鼎门</span></small></span></button>
-      <button class="seal" role="tab" type="button" aria-selected="false" data-i="3"><span class="glyph">生</span><span class="name"><b><span class="en">Life</span><span class="zh">生 · 药王谷</span></b><small><span class="en">Valley of the Medicine King</span><span class="zh">万灵药王谷</span></small></span></button>
-      <button class="seal" role="tab" type="button" aria-selected="false" data-i="4"><span class="glyph">理</span><span class="name"><b><span class="en">Logic</span><span class="zh">理 · 机巧城</span></b><small><span class="en">City of Logic and Mechanism</span><span class="zh">逻辑机巧城</span></small></span></button>
-      <button class="seal" role="tab" type="button" aria-selected="false" data-i="5"><span class="glyph">势</span><span class="name"><b><span class="en">Trend</span><span class="zh">势 · 天机楼</span></b><small><span class="en">Tower of Myriad Treasures</span><span class="zh">万宝天机楼</span></small></span></button>
+      <div class="kicker"><span class="en">Six laws, twelve places</span><span class="zh">六条法则，十二处地方</span></div>
+      <h2 class="en">Choose where to go</h2>
+      <h2 class="zh">选一处去看看</h2>
     </div>
     <div class="sect-info" id="sect" role="tabpanel">
-      <div>
-        <div class="title" id="sect-title"><span class="en">Infinite Sword Pavilion</span><span class="zh">无限剑阁</span></div>
-        <div class="region" id="sect-region"><span class="en">Central Plains, on a snow peak</span><span class="zh">中州，雪山之巅</span></div>
+      <div class="sect-top">
+        <span class="glyph" id="sect-glyph" aria-hidden="true">数</span>
+        <div>
+          <div class="title" id="sect-title"><span class="en">The Ziggurat of the Sixty</span><span class="zh">周天塔庙</span></div>
+          <div class="region" id="sect-region"><span class="en">Law of Number · Mesopotamia · ziggurat of mud brick and blue glaze</span><span class="zh">数之法则 · 两河 · 泥砖塔庙与蓝釉砖门</span></div>
+        </div>
       </div>
-      <p id="sect-law"><span class="en">Calculus is swordsmanship here. A limit is where the blade is aimed, the Splitting Sword differentiates, and the Gathering Sword integrates.</span><span class="zh">在这里，微积分就是剑法：极限是剑锋所指，析剑求导，聚剑求积。</span></p>
       <dl>
-        <div><dt><span class="en">Courses taught here</span><span class="zh">这里教的课</span></dt>
-          <dd id="sect-courses"><span class="en">AP Precalculus, AP Calculus AB, AP Calculus BC, Calculus III, Differential Equations, Linear Algebra</span><span class="zh">AP Precalculus、AP Calculus AB、AP Calculus BC、多元微积分、微分方程、线性代数</span></dd></div>
+        <div><dt><span class="en">Course taught here</span><span class="zh">这里教的课</span></dt>
+          <dd id="sect-courses"><span class="en">AP Precalculus</span><span class="zh">AP Precalculus</span></dd></div>
+        <div><dt><span class="en">Why this civilisation</span><span class="zh">为什么是这种文明</span></dt>
+          <dd id="sect-law"><span class="en">Babylonian scribes counted in sixties, which is why a circle has 360 degrees, and their astronomers tabulated the cycles of the sky.</span><span class="zh">巴比伦人用六十进制计数，圆分三百六十度由此而来；他们的天文学家把天象的周期列成了表。</span></dd></div>
         <div><dt><span class="en">What the world does as you learn</span><span class="zh">学的过程中，世界怎么变</span></dt>
-          <dd id="sect-mech"><span class="en">Each stele you light raises one of nine swords. Light all nine and they lift into a ring above the hall while the sea of cloud sinks away.</span><span class="zh">每点亮一座碑，就有一柄剑升起；九座全亮，九剑升空成环，云海随之落下。</span></dd></div>
+          <dd id="sect-mech"><span class="en">Nine swords rise around the court as you light the steles, and the lamp in the shrine at the top burns brighter.</span><span class="zh">碑一座座亮起，九柄剑在坪边升起，塔顶神堂里的灯越来越亮。</span></dd></div>
       </dl>
+    </div>
+    <div class="places" role="tablist" aria-label="Places" id="seals">
+      <button class="place" role="tab" type="button" aria-selected="true" data-i="0"><img src="site/img/t-precalc.jpg" width="320" height="180" alt="" loading="lazy"><span class="law" aria-hidden="true">数</span><span class="nm"><span class="en">Ziggurat</span><span class="zh">周天塔庙</span></span></button>
+      <button class="place" role="tab" type="button" aria-selected="false" data-i="1"><img src="site/img/t-calc-ab.jpg" width="320" height="180" alt="" loading="lazy"><span class="law" aria-hidden="true">数</span><span class="nm"><span class="en">Sword Pavilion</span><span class="zh">无限剑阁</span></span></button>
+      <button class="place" role="tab" type="button" aria-selected="false" data-i="2"><img src="site/img/t-calc-bc.jpg" width="320" height="180" alt="" loading="lazy"><span class="law" aria-hidden="true">数</span><span class="nm"><span class="en">Stepwell</span><span class="zh">无尽阶井</span></span></button>
+      <button class="place" role="tab" type="button" aria-selected="false" data-i="3"><img src="site/img/t-calc3.jpg" width="320" height="180" alt="" loading="lazy"><span class="law" aria-hidden="true">数</span><span class="nm"><span class="en">Pyramid</span><span class="zh">层云金字塔</span></span></button>
+      <button class="place" role="tab" type="button" aria-selected="false" data-i="4"><img src="site/img/t-diffeq.jpg" width="320" height="180" alt="" loading="lazy"><span class="law" aria-hidden="true">数</span><span class="nm"><span class="en">Academy</span><span class="zh">流变学院</span></span></button>
+      <button class="place" role="tab" type="button" aria-selected="false" data-i="5"><img src="site/img/t-linalg.jpg" width="320" height="180" alt="" loading="lazy"><span class="law" aria-hidden="true">数</span><span class="nm"><span class="en">Keep</span><span class="zh">万象天守</span></span></button>
+      <button class="place" role="tab" type="button" aria-selected="false" data-i="6"><img src="site/img/t-phys-mech.jpg" width="320" height="180" alt="" loading="lazy"><span class="law" aria-hidden="true">力</span><span class="nm"><span class="en">Temple of Craft</span><span class="zh">天工神殿</span></span></button>
+      <button class="place" role="tab" type="button" aria-selected="false" data-i="7"><img src="site/img/t-phys-em.jpg" width="320" height="180" alt="" loading="lazy"><span class="law" aria-hidden="true">力</span><span class="nm"><span class="en">Stormspire</span><span class="zh">雷音尖塔</span></span></button>
+      <button class="place" role="tab" type="button" aria-selected="false" data-i="8"><img src="site/img/t-chem.jpg" width="320" height="180" alt="" loading="lazy"><span class="law" aria-hidden="true">质</span><span class="nm"><span class="en">Temple of Khem</span><span class="zh">炼金神庙</span></span></button>
+      <button class="place" role="tab" type="button" aria-selected="false" data-i="9"><img src="site/img/t-bio.jpg" width="320" height="180" alt="" loading="lazy"><span class="law" aria-hidden="true">生</span><span class="nm"><span class="en">World Tree</span><span class="zh">世界树木殿</span></span></button>
+      <button class="place" role="tab" type="button" aria-selected="false" data-i="10"><img src="site/img/t-csa.jpg" width="320" height="180" alt="" loading="lazy"><span class="law" aria-hidden="true">理</span><span class="nm"><span class="en">House of Wisdom</span><span class="zh">智慧宫</span></span></button>
+      <button class="place" role="tab" type="button" aria-selected="false" data-i="11"><img src="site/img/t-econ.jpg" width="320" height="180" alt="" loading="lazy"><span class="law" aria-hidden="true">势</span><span class="nm"><span class="en">Golden Market</span><span class="zh">万宝金城</span></span></button>
     </div>
   </div>
 </section>
+
 
 <section class="band trial" id="systems" data-glyph="试">
   <div class="wrap">
@@ -141,7 +153,7 @@
         <li><div class="step"><span class="en">Derive</span><span class="zh">推演</span><i class="en">推演</i></div>
           <p class="en">Work it through to a result.</p><p class="zh">一步步推到结果。</p></li>
         <li><div class="step"><span class="en">Break</span><span class="zh">破阵</span><i class="en">破阵</i></div>
-          <p class="en">Use the result on the array. The stele lights and the sect's mechanism advances.</p><p class="zh">用结果破阵。碑文亮起，宗门的机关向前一步。</p></li>
+          <p class="en">Use the result on the array. The stele lights and the mechanism of that place advances.</p><p class="zh">用结果破阵。碑文亮起，这一处的机关向前一步。</p></li>
       </ol>
       <figure class="frame">
         <img class="en" src="site/img/trial-en.jpg" width="1180" height="700" alt="The trial panel in English: an interactive figure with a slider and a multiple-choice question, with the stele and the court behind it." loading="lazy">
@@ -163,30 +175,34 @@
 <section class="band art" id="art" data-glyph="境">
   <div class="wrap">
     <div class="kicker"><span class="en">Scenes</span><span class="zh">画面</span></div>
-    <h2 class="en">A place worth walking through</h2>
-    <h2 class="zh">一个值得走进去的地方</h2>
+    <h2 class="en">Walk up close</h2>
+    <h2 class="zh">走近了看</h2>
     <div class="prose">
-      <p class="en">The courts follow the form of Chinese mountain temples: stone terraces, marble balustrades, timber halls under tiered roofs. Each sect stands in its own landscape, from a snow peak and a red desert to sea islands, a misty green valley and a city of towers and gears. Every image on this page is a frame from the game.</p>
-      <p class="zh">各宗门的坪台取中式山门的形制：石砌台基、汉白玉栏杆、重檐的木构大殿。每个宗门有自己的天地，从雪山、红岩戈壁，到海岛、青山雾谷和塔林巨轮的机巧城。本页所有图片都是游戏里的画面。</p>
+      <p class="en">The twelve places share one plan: a stone court, nine steles and one great building. Each building follows a different civilisation's way of building, and none is reused. Every image on this page is a frame from the game.</p>
+      <p class="zh">十二处的格局相同：一片石坪、九座碑、一座主建筑。主建筑各按一种文明的形制来建，互不复用。本页所有图片都是游戏里的画面。</p>
     </div>
   </div>
   <div class="film" id="film" tabindex="0" aria-label="Scenes from the game">
+    <figure><img src="site/img/d-portal.jpg" width="1600" height="900" alt="" loading="lazy">
+      <figcaption><span class="en">The pointed doorway of Stormspire, under its rose window.</span><span class="zh">雷音尖塔的尖拱大门，上面是玫瑰窗。</span></figcaption></figure>
+    <figure><img src="site/img/d-sangaku.jpg" width="1600" height="900" alt="" loading="lazy">
+      <figcaption><span class="en">At the gate of the Keep of Myriad Forms hang wooden tablets painted with problems.</span><span class="zh">万象天守的门旁挂着算额：画着算题的木板。</span></figcaption></figure>
+    <figure><img src="site/img/d-ishtar.jpg" width="1600" height="900" alt="" loading="lazy">
+      <figcaption><span class="en">The blue-glazed gate on the first terrace of the Ziggurat.</span><span class="zh">周天塔庙第一层台上的蓝釉砖门楼。</span></figcaption></figure>
+    <figure><img src="site/img/d-pylon.jpg" width="1600" height="900" alt="" loading="lazy">
+      <figcaption><span class="en">The winged sun over the gate of the Temple of Khem, between two obelisks.</span><span class="zh">炼金神庙门楣上的翼日，门前一对方尖碑。</span></figcaption></figure>
+    <figure><img src="site/img/d-columns.jpg" width="1600" height="900" alt="" loading="lazy">
+      <figcaption><span class="en">Doric columns and a bronze brazier at the Temple of Craft.</span><span class="zh">天工神殿的多立克柱和铜火盆。</span></figcaption></figure>
+    <figure><img src="site/img/d-iwan.jpg" width="1600" height="900" alt="" loading="lazy">
+      <figcaption><span class="en">The tiled arch of the House of Wisdom, with a brass astrolabe that slowly turns.</span><span class="zh">智慧宫的琉璃拱龛，门墙上的铜星盘在缓缓转动。</span></figcaption></figure>
+    <figure><img src="site/img/d-serpent.jpg" width="1600" height="900" alt="" loading="lazy">
+      <figcaption><span class="en">Feathered serpents guard the stair of the Pyramid of Contours.</span><span class="zh">层云金字塔的台阶脚下，守着一对羽蛇。</span></figcaption></figure>
+    <figure><img src="site/img/d-tree.jpg" width="1600" height="900" alt="" loading="lazy">
+      <figcaption><span class="en">The stave hall under the World Tree.</span><span class="zh">世界树下的木板殿。</span></figcaption></figure>
+    <figure><img src="site/img/d-market.jpg" width="1600" height="900" alt="" loading="lazy">
+      <figcaption><span class="en">Market stalls below the earthen towers of the Golden Market.</span><span class="zh">万宝金城的夯土高塔下摆着集市的棚子。</span></figcaption></figure>
     <figure><img src="site/img/film-boss.jpg" width="1600" height="900" alt="" loading="lazy">
-      <figcaption><span class="en">Before the last trial of each course, an envoy of the Entropy Order waits at the hall.</span><span class="zh">每门课的最后一关之前，熵蚀教团的使者等在殿前。</span></figcaption></figure>
-    <figure><img src="site/img/film-storm.jpg" width="1600" height="900" alt="" loading="lazy">
-      <figcaption><span class="en">Thunderforge Citadel. Arcs jump between the lightning masts once they are lit.</span><span class="zh">天工雷音堡：引雷柱点亮之后，柱间电弧跳动。</span></figcaption></figure>
-    <figure><img src="site/img/film-furnace.jpg" width="1600" height="900" alt="" loading="lazy">
-      <figcaption><span class="en">The furnace of the Elemental Cauldron Sect. Its steam thickens as the trials go on.</span><span class="zh">元素丹鼎门的丹炉。试炼越往后，炉汽越浓。</span></figcaption></figure>
-    <figure><img src="site/img/film-sea.jpg" width="1470" height="630" alt="" loading="lazy">
-      <figcaption><span class="en">Beyond the Cauldron Sect’s balustrade, islands in open sea.</span><span class="zh">丹鼎门的栏杆之外，是海和海上的岛。</span></figcaption></figure>
-    <figure><img src="site/img/film-scales.jpg" width="1600" height="900" alt="" loading="lazy">
-      <figcaption><span class="en">The great balance of the Tower of Myriad Treasures, under strings of lanterns.</span><span class="zh">万宝天机楼的大天平，头顶是成串的灯笼。</span></figcaption></figure>
-    <figure><img src="site/img/film-towers.jpg" width="1600" height="900" alt="" loading="lazy">
-      <figcaption><span class="en">Lit towers stand around the City of Logic and Mechanism.</span><span class="zh">逻辑机巧城四周，高塔亮着灯。</span></figcaption></figure>
-    <figure><img src="site/img/film-gears.jpg" width="1470" height="630" alt="" loading="lazy">
-      <figcaption><span class="en">Giant gears turn in the haze beyond the city.</span><span class="zh">城外的雾里，巨轮在转。</span></figcaption></figure>
-    <figure><img src="site/img/film-valley.jpg" width="1600" height="900" alt="" loading="lazy">
-      <figcaption><span class="en">The Valley of the Medicine King, with moss spreading across the court.</span><span class="zh">万灵药王谷，青苔爬满坪台。</span></figcaption></figure>
+      <figcaption><span class="en">Before the last trial of each course, an envoy of the Entropy Order waits at the door.</span><span class="zh">每门课的最后一关之前，熵蚀教团的使者等在门前。</span></figcaption></figure>
   </div>
   <div class="wrap">
     <div class="film-nav">
@@ -197,11 +213,11 @@
 </section>
 
 <section class="finale" id="play">
-  <img src="site/img/finale.jpg" width="1600" height="900" alt="" loading="lazy">
+  <img src="site/img/p-calc-ab.jpg" width="1600" height="900" alt="" loading="lazy">
   <div class="wrap">
     <svg class="wm wm-latin" viewBox="0 0 4913 800" aria-hidden="true"><use href="#wm-latin"/></svg>
-    <h2 class="en">Step onto the terrace</h2>
-    <h2 class="zh">登上试剑坪</h2>
+    <h2 class="en">Pick a place and walk in</h2>
+    <h2 class="zh">选一处，走进去</h2>
     <div class="acts">
       <a class="btn" href="play.html?res=1k"><span class="en">Play the demo</span><span class="zh">开始试玩</span></a>
       <a class="btn line" href="play.html?res=2k"><span class="en">Play in high detail</span><span class="zh">用高清贴图试玩</span></a>

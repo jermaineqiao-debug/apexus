@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Play Apexus</title>
-<meta name="claude:search" content="阿佩克斯 Apexus 是一款网页 3D 教育游戏的试玩版。玩家以第一人称走在写实风格的中式宗门场景里（雪山剑阁、戈壁雷音堡、海岛丹鼎门等），走近九座试炼碑回答 AP 和大一课程的题目，答对碑文亮起，场景随之变化。共十二门课，界面可切换中文和英文。也可称为微积分 RPG、数学武侠游戏或 three.js 教育游戏。">
+<meta name="claude:search" content="阿佩克斯 Apexus 是一款网页 3D 教育游戏的试玩版。玩家以第一人称走进十二处写实风格的地方，每一处是一种文明的建筑（中式剑阁、哥特尖塔、日式天守、希腊神殿、埃及塔门、玛雅金字塔等），走近九座试炼碑回答 AP 和大一课程的题目，答对碑文亮起，场景随之变化。共十二门课，界面可切换中文和英文。也可称为微积分 RPG、数学幻想游戏或 three.js 教育游戏。">
 <!-- 字体不阻塞页面：取不到（例如在中国大陆）就用系统字体 -->
 <link href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2730%27 fill=%27%23a3301f%27/%3E%3Ctext x=%2732%27 y=%2745%27 font-size=%2738%27 text-anchor=%27middle%27 fill=%27%23fff%27 font-family=%27Georgia,serif%27%3EA%3C/text%3E%3C/svg%3E">
@@ -40,7 +40,7 @@
     <p id="t-blurb"></p>
     <div id="courses" class="courses" aria-label="选一门课"></div>
     <div class="row"><button id="start" class="act" disabled>载入中…</button><a class="ghost" id="classic" href="./classic.html" hidden>旧版完整地图</a><button id="reset" hidden>清除进度重新开始</button></div>
-    <p class="small">开发版 0.8 · 七门课各九关，共用这座山上的坪和殿，匾额、碑文、陈设和色调随宗门更换 · 每门课的进度分开保存，只存在本机浏览器</p>
+    <p class="small">开发版 0.13 · 十二门课各九关 · 十二处各是一种文明的建筑 · 每门课的进度分开保存，只存在本机浏览器</p>
   </div>
 </div>
 
@@ -78,19 +78,24 @@
   // 贴图清晰度：网址带 ?res=1k，或浏览器报告网速慢、开了省流量，就用轻的一套（约 16 MB，而不是约 60 MB）
   try { const want = new URLSearchParams(location.search).get('res'), c = navigator.connection; if (want === '1k' || (!want && c && (c.saveData || c.downlink < 3))) window.__res = '1k'; } catch (e) {}
   await import('./src/realm/chapter.js');
-  if (ATTRACT) {   // 摆成“第九关之前”的样子（八碑已亮、使者等在殿前、天色压暗），镜头在殿前缓慢横移；起点和首页那张静态画面是同一个机位
-    const { api, ready } = await import('./src/realm/scene.js'); await ready;
+  if (ATTRACT) {   // 世界巡游：九碑全亮的样子，每隔一阵换一处地方，镜头在建筑前缓慢横移。每处的起始机位和首页上那一处的静态画面相同
+    const { api, ready } = await import('./src/realm/scene.js'); await ready; const { COURSES } = await import('./src/game/courses.js');
     api.noTourKey = true; api.locked = true; api.setQuality(1); api.hud(false);
-    const on = Array.from({ length: 9 }, (_, i) => i < 8);
-    api.steles.forEach((st, i) => st.light(on[i], true)); api.setHallGlow(8 / 9); api.setEntropy(1 / 9, true); api.setMech(on, true); api.setBoss('confront', true);
-    const A = [-7, 2.0, 8], B = [8, 2.5, 7], LA = [-2, 5.5, -24], LB = [1.5, 5.9, -24], mix = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k); let T = 0;
-    api.look(A, LA, 52);
-    const tell = what => { try { parent.postMessage({ apexus: what }, location.origin); } catch (e) {} };
-    let last = 0, ema = 16, slow = false;   // 画质自动降到底还是不到二十帧，就告诉首页换回静态画面，免得拖慢整页
+    const TOUR = [['phys-em', [-12, 2, 22], [-17, 15, -32], 60], ['linalg', [20, 2, 6], [-2, 12, -33], 56], ['chem', [12, 2, 12], [0, 10, -33], 56], ['bio', [-12, 2, 17], [0, 18, -36], 62], ['calc-ab', [-9, 2, 16], [0, 9, -31], 56], ['csa', [14, 2, 13], [0, 11, -33], 56],
+      ['phys-mech', [-15, 2, 12], [0, 10, -34], 56], ['calc3', [-10, 1.8, 11], [0, 13, -34], 58], ['econ', [-13, 2, 13], [0, 10, -33], 56], ['diffeq', [13, 2, 15], [0, 13, -33], 56], ['precalc', [-14, 2, 14], [0, 11, -33], 56], ['calc-bc', [12, 2, 14], [0, 10, -33], 56]];
+    const view = document.getElementById('view'), on = Array(9).fill(true), DWELL = 15; view.style.transition = 'opacity .8s ease';
+    const tell = (what, more) => { try { parent.postMessage(Object.assign({ apexus: what }, more || {}), location.origin); } catch (e) {} };
+    let idx = 0, T = 0, cam = null, swapping = false;
+    const go = i => { idx = i % TOUR.length; const [id, P0, L0, fov] = TOUR[idx], c = COURSES.find(x => x.id === id);
+      api.setSteleLabels(c.zhLevels.map(l => l.art)); api.setTheme({ hall: c.zh.hall, ...c.theme }); api.steles.forEach(st => st.light(true, true)); api.setHallGlow(1); api.setEntropy(0, true); api.setMech(on, true); api.setBoss('gone', true);
+      cam = { A: P0, B: [P0[0] + (P0[0] < 0 ? 5 : -5), P0[1] + 0.4, P0[2] - 1.5], L: L0, fov }; T = 0; api.look(cam.A, cam.L, fov); tell('attract-site', { id }); };
+    go(0);
+    let last = 0, ema = 16, slow = false;   // 第一处就跑不到二十帧，就告诉首页换回静态画面，免得拖慢整页
     api.state.updates.push(dt => {
-      T += dt; const k = .5 - .5 * Math.cos(T * Math.PI / 24); api.look(mix(A, B, k), mix(LA, LB, k), 52);
+      T += dt; const k = Math.min(1, T / DWELL), e = k * k * (3 - 2 * k); api.look(cam.A.map((v, i) => v + (cam.B[i] - v) * e), cam.L, cam.fov);
+      if (T > DWELL - 0.85 && !swapping) { swapping = true; view.style.opacity = 0; setTimeout(() => { go(idx + 1); setTimeout(() => { view.style.opacity = 1; swapping = false; }, 500); }, 850); }   // 淡出，换一处，再淡入
       const now = performance.now(); if (last) ema += (Math.min(500, now - last) - ema) * .05; last = now;
-      if (!slow && T > 12 && ema > 55) { slow = true; tell('attract-slow'); }
+      if (!slow && idx === 0 && T > 9 && ema > 55) { slow = true; tell('attract-slow'); }
     });
     setTimeout(() => tell('attract-ready'), 1200);
   }

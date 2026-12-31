@@ -84,7 +84,7 @@ $('reset').onclick = () => { resetState(); pick(course.id); };
 /** 页面上写死的那些字，按当前语言重写一遍。 */
 function staticText() {
   const S = [['#quest .tag', '当前目标', 'Objective'], ['#switch', '换一卷', 'Change course'], ['#keys', 'W A S D 走动 · Shift 快走 · 按住鼠标拖动转视角 · E 交互 · J 图谱 · H 隐藏界面', 'W A S D move · Shift run · drag to look · E interact · J journal · H hide interface'], ['#classic', '旧版完整地图', 'Old full-map version'], ['#reset', '清除进度重新开始', 'Clear progress and restart'],
-    ['#title .small', '开发版 0.12 · 十二门课各九关 · 每个宗门有自己的天地、机关和首领 · 每门课的进度分开保存，只存在本机浏览器', 'Dev build 0.12 · twelve courses, nine trials each · every sect has its own realm, mechanisms and boss · progress is saved per course, in this browser only'], ['#t-act', '交互', 'Act'], ['#lang', 'English', '中文'], ['#t-lang', 'English', '中文']];
+    ['#title .small', '开发版 0.13 · 十二门课各九关 · 十二处各是一种文明的建筑，各有自己的天地、机关和首领 · 每门课的进度分开保存，只存在本机浏览器', 'Dev build 0.13 · twelve courses, nine trials each · twelve places, each built by a different civilisation, each with its own sky, mechanisms and boss · progress is saved per course, in this browser only'], ['#t-act', '交互', 'Act'], ['#lang', 'English', '中文'], ['#t-lang', 'English', '中文']];
   for (const [q, zh, en] of S) { const e = document.querySelector(q); if (e) e.textContent = L(zh, en); }
   $('mute').textContent = isMuted() ? L('声音：关', 'Sound: off') : L('声音：开', 'Sound: on'); if (sceneReady) $('quality').textContent = qLabel(); document.title = L('阿佩克斯 无限剑阁', 'Apexus');
   $('courses').setAttribute('aria-label', L('选一门课', 'Choose a course')); $('view').setAttribute('aria-label', L('游戏画面', 'Game view'));
